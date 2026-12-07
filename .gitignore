@@ -1,0 +1,4 @@
+/unlist*.zip
+/shots-*/
+.DS_Store
+node_modules/

@@ -1,0 +1,121 @@
+{
+ "about": "Unlist's own additions on top of the imported broker recipes (data/recipes.json). Kept apart so a re-import of the recipes never loses them. families: extra steps by family (keyed by the parent site's domain); guides: what the Unlist bar says on a page opened from Unlist (first match wins; match by page state, URL pattern or page text). scripts: Unlist's own page helpers (ids start with u-, or replace an imported helper of the same id). families[x].after: steps inserted after the step with that scriptId.",
+ "families": {
+  "privatereports.com": {
+   "note": "PrivateReports family (peoplesearcher, publicsearcher, mugshotlook, secretinfo, truthrecord, weinform): the 'Privacy Requests' page pre-selects 'Your Privacy Choices', which does not remove a listing.",
+   "preSteps": [
+    {
+     "actionType": "chooseOption",
+     "id": "unlist-choose-remove",
+     "label": "Remove My Information",
+     "avoid": "Your Privacy Choices"
+    }
+   ],
+   "own": {
+    "note": "Each of these sites has its own copy of the free 'Privacy Requests' page and its policy says a request only applies to that one site, so every site gets its own request. Searching 8 of them costs money. Operators are from each site's own privacy policy (Dec 2026).",
+    "path": "/api/helper/optOutLight/search?type=removal",
+    "paidSearch": [
+     "backgroundcheckers.net",
+     "privaterecords.net",
+     "checksecrets.com",
+     "inmatessearcher.com",
+     "peoplesearch123.com",
+     "peoplesearchusa.org",
+     "personsearchers.com",
+     "sealedrecords.net"
+    ],
+    "operators": {
+     "sealedrecords.net": "Truth Now LLC",
+     "peoplesearchusa.org": "Truth Now LLC",
+     "checksecrets.com": "Truth Now LLC",
+     "personsearchers.com": "Private Records LLC"
+    },
+    "steps": [
+     "“Remove My Information” should already be selected – if “Your Privacy Choices” is selected instead, switch it (that one does not remove a listing).",
+     "Press “Fill in my details” below, then check every field. Add the birth month and day if they are empty.",
+     "Solve the puzzle and press the site’s Submit button yourself.",
+     "The site emails a confirmation link. The request only counts once that link is clicked – Unlist never reads your mail.",
+     "Filing for someone else? The site can ask for their signed permission."
+    ]
+   }
+  },
+  "411.com": {
+   "note": "Whitepages / 411 / PeopleSearch request form: also fill the optional 'Listing URL' with the listing Unlist found, and pick the person's state when the list offers it.",
+   "after": {
+    "scriptId": "s4",
+    "steps": [
+     {
+      "actionType": "executeScript",
+      "id": "unlist-wp-url",
+      "scriptId": "u-wp-url"
+     }
+    ]
+   }
+  },
+  "peoplefinders.com": {
+   "note": "The opt-out page starts with two sections ('Right to Opt-out' first), each with the same 'Next' button: press the first visible one. The first page check is optional.",
+   "patch": {
+    "623b0022-8c67-4cef-8a11-4481c34229b7": {
+     "failSilently": true
+    },
+    "c15a2587-ff08-4ec6-b7c0-0744273d57a9": {
+     "textFallback": "Next",
+     "pickFirst": true
+    }
+   }
+  }
+ },
+ "guides": [
+  {
+   "id": "card",
+   "state": "paywall",
+   "warn": true,
+   "say": "Do not enter a card. Close this tab – use the email or opt-out form instead."
+  },
+  {
+   "id": "rate",
+   "state": "rate",
+   "say": "The site is refusing requests – nothing to do, try again in a few hours."
+  },
+  {
+   "id": "404",
+   "state": "notFound",
+   "say": "This address did not work – go back to Unlist and use 'Open and retry'."
+  },
+  {
+   "id": "human",
+   "state": "challenge",
+   "say": "Tick the box below; the page continues by itself."
+  },
+  {
+   "id": "privacy-requests",
+   "url": "optOutLight",
+   "text": "Privacy Requests",
+   "warn": true,
+   "say": "Choose 'Remove My Information'. The pre-selected 'Your Privacy Choices' does NOT remove a listing.",
+   "choose": "Remove My Information",
+   "sayChosen": "Unlist selected 'Remove My Information' for you (the site pre-selects 'Your Privacy Choices', which does NOT remove a listing). Fill in the form below."
+  },
+  {
+   "id": "propertyrec-results",
+   "url": "opt-out/records",
+   "text": "Remove My Info",
+   "warn": true,
+   "say": "Tick 'I'm not a robot' next to YOUR record (outlined), then 'Remove My Info'. Other rows are other people."
+  },
+  {
+   "id": "email-link",
+   "url": "spokeo\\.com/optout|whitepages\\.com/suppression|peoplefinders\\.com/opt-out",
+   "say": "Enter the email you want the confirmation sent to; then click the link in that email."
+  },
+  {
+   "id": "no-results",
+   "noResults": true,
+   "say": "No listing under this spelling. Nothing to do – close this tab."
+  }
+ ],
+ "scripts": {
+  "s2": "var st=(userProfile.state||'').toUpperCase(); var names={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',DC:'District of Columbia'}; var el=root.querySelector('#request_custom_fields_16751491592475'); if(!el) return; var value='wpp_'+st.toLowerCase(), ok=false; var opts=el.options?Array.prototype.slice.call(el.options):[]; var want=(names[st]||'').toLowerCase(); for(var i=0;i<opts.length;i++){var t=(opts[i].textContent||'').trim().toLowerCase(); if(opts[i].value===value||(want&&t===want)||(st&&t===st.toLowerCase())){value=opts[i].value;ok=true;break;}} if(!ok&&opts.length){value='wpp_other';} if(!opts.length){var host=el.closest('.form-field')||el.parentElement; var a=host?host.querySelector('a.nesty-input'):null; var picked=false; if(a&&want){ try{ a.click(); var panel=document.getElementById(a.getAttribute('aria-controls')||'')||document.querySelector('.nesty-panel'); var items=panel?panel.querySelectorAll('[role=option],li'):[]; for(var j=0;j<items.length;j++){ var tx=(items[j].textContent||'').trim().toLowerCase(); if(tx===want||tx===st.toLowerCase()){ items[j].click(); picked=true; break; } } if(!picked){ for(var k=0;k<items.length;k++){ if((items[k].textContent||'').trim().toLowerCase()==='other'){ items[k].click(); picked=true; break; } } } if(!picked) a.click(); }catch(e){} } if(picked) return; var known={CA:1,CO:1,CT:1,DE:1,IA:1,IN:1,KY:1,MD:1,MN:1,MO:1,MT:1,NE:1,NH:1,NJ:1,OR:1,RI:1,TN:1,TX:1,UT:1,VA:1,WV:1}; if(!known[st]) value='wpp_other'; } el.value=value; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true}));",
+  "u-wp-url": "if(!userProfile.listingUrl||!/^https?:\\/\\//i.test(userProfile.listingUrl)||!/whitepages\\.com|411\\.com|peoplesearch\\.com/i.test(userProfile.listingUrl)) return; var labels=root.querySelectorAll('#new_request label'); for(var i=0;i<labels.length;i++){ if(/listing url/i.test(labels[i].textContent||'')){ var id=labels[i].getAttribute('for'); var el=id?root.getElementById(id):null; if(el&&!el.value){ el.value=userProfile.listingUrl; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); } break; } }"
+ }
+}

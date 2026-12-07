@@ -1,0 +1,206 @@
+{
+  "version": "2026-12-05",
+  "about": "The family safety plan shown in Unlist. Ordered by how much each step protects a home address. Each item may point at entries in sources.json (by id), at a view inside Unlist, or at outside links. Evidence: docs/research-priorities.md.",
+  "groups": [
+    { "id": "urgent", "title": "If someone is actively looking for you", "hint": "Do this before anything else. Skip the group if it does not apply." },
+    { "id": "find", "title": "Cut what a stranger finds in five minutes", "hint": "These remove the listings that put a name, a street address and a phone number on one free page." },
+    { "id": "feed", "title": "Stop feeding new records", "hint": "Removals do not last if new public records keep naming your home. These steps keep the next record from being created." },
+    { "id": "lock", "title": "Lock down accounts and phones", "hint": "Limits what leaks from your own accounts and what a thief can do with what is already out." },
+    { "id": "keep", "title": "Keep it clean", "hint": "Listings come back when brokers buy fresh records." }
+  ],
+  "items": [
+    {
+      "id": "acp", "group": "urgent", "time": "1–2 hours",
+      "title": "Talk to an advocate and ask about your state’s Address Confidentiality Program",
+      "why": "It is the only tool that swaps your real address for a substitute one in government records (driver’s licence, voter roll, schools). Apply before you file anything else that carries your address.",
+      "steps": [
+        "In the US, call the National Domestic Violence Hotline on 1-800-799-7233 or use the chat at thehotline.org. An advocate can make a safety plan with you and knows the local programme.",
+        "Ask whether you qualify for the Address Confidentiality Program. Every state that has one covers domestic violence; many also cover stalking and sexual assault.",
+        "If you qualify, use the substitute address for every new registration from now on.",
+        "If you are in immediate danger, call 911."
+      ],
+      "sources": ["address-confidentiality-program"],
+      "links": [
+        { "label": "National Domestic Violence Hotline", "url": "https://www.thehotline.org/" },
+        { "label": "Safety Net: technology safety advice", "url": "https://www.techsafety.org/" }
+      ]
+    },
+    {
+      "id": "google", "group": "find", "time": "10 minutes per adult",
+      "title": "Turn on Google’s “Results about you” for every adult",
+      "why": "Most people who look for you start with a search engine. Google will watch for your address, phone and email in its results and remove them on request. It hides the result from Google only, so the broker removals below are still needed.",
+      "steps": [
+        "Sign in to a Google account and open “Results about you”.",
+        "Add each address, phone number and email you want watched, and switch on alerts.",
+        "Request removal of every result it shows.",
+        "Repeat for each adult; each needs their own Google account."
+      ],
+      "sources": ["google-results-about-you", "bing-report-a-concern"]
+    },
+    {
+      "id": "scan", "group": "find", "time": "20–40 minutes",
+      "title": "Run the Unlist scan and remove every listing it finds, highest risk first",
+      "why": "A handful of sites publish a full street address, phone numbers and relatives for free. Unlist scans those first. Five company opt-outs (PeopleFinders, Spokeo, Whitepages, BeenVerified, PeopleConnect) cover about forty sister sites between them.",
+      "steps": [
+        "Open the Scan tab and start a scan for the whole family.",
+        "Press “Remove automatically” on each listing marked high risk, then the rest.",
+        "Solve any CAPTCHA and click any confirmation email the site sends. Use an email address you do not mind the broker having.",
+        "Do the sites Unlist cannot read (BeenVerified, PeopleConnect brands such as Intelius and TruthFinder, ThatsThem) from the Sweep tab."
+      ],
+      "view": "scan", "viewLabel": "Open the scan"
+    },
+    {
+      "id": "drop", "group": "find", "time": "15 minutes", "only": "CA",
+      "title": "California residents: file one deletion request with the state’s DROP portal",
+      "why": "One free request reaches every data broker registered in California, including the wholesalers that people-search sites buy from. Brokers may keep information taken from public records, so it does not replace the removals above.",
+      "steps": [
+        "Open the DROP page and follow the link to the consumer portal.",
+        "Verify that you live in California and submit the request.",
+        "A parent can file for a child. Statuses can take up to 90 days to appear."
+      ],
+      "sources": ["california-drop"]
+    },
+    {
+      "id": "verify", "group": "find", "time": "10 minutes, twice",
+      "title": "Scan again after 3 days and again after 2 weeks",
+      "why": "A removal request is not a removal. Sister sites are supposed to follow the parent company’s opt-out, but that is not guaranteed. A second scan is the only proof.",
+      "steps": [
+        "Unlist marks each request with the date it is worth checking.",
+        "Run the scan again on those dates. Listings that are gone turn to “Removed”.",
+        "If a sister site still lists you after two weeks, use its own removal form: Unlist offers it on the listing."
+      ],
+      "view": "scan", "viewLabel": "Open the scan"
+    },
+    {
+      "id": "photos", "group": "find", "time": "30–45 minutes",
+      "title": "Take photos of your home off the map and property sites",
+      "why": "Listing photos and street-level images show entrances, the layout and the cars outside.",
+      "steps": [
+        "Claim your home on Zillow, Redfin and Realtor.com and hide or remove the listing photos.",
+        "Ask Google to blur your house in Street View. The blur is permanent.",
+        "Ask Apple to blur it in Look Around."
+      ],
+      "sources": ["zillow", "redfin", "realtor-com", "google-street-view-blur", "apple-maps-look-around-blur"]
+    },
+    {
+      "id": "mail", "group": "feed", "time": "1 hour, plus the box fee",
+      "title": "Use a PO box or private mailbox for everything new",
+      "why": "Address records are created by sign-ups, deliveries, registrations and mail forwarding, then sold. Giving a mailbox address starves that feed.",
+      "steps": [
+        "Rent a PO box or a private mailbox and give that address for new accounts, loyalty cards, deliveries and registrations.",
+        "When you move, avoid a permanent USPS change of address, which is shared with mailers. Use temporary forwarding and tell each sender yourself.",
+        "Opt out of pre-approved credit offers and marketing mail."
+      ],
+      "sources": ["optoutprescreen", "dmachoice", "usps-informed-delivery"]
+    },
+    {
+      "id": "voter", "group": "feed", "time": "20–40 minutes",
+      "title": "Ask about confidential voter registration",
+      "why": "Voter files include home addresses and are sold or published in many states. Most states will hide the address for people in a protection programme or with a protective order, and some for other at-risk groups.",
+      "steps": [
+        "Contact your county or state election office and ask how to make your voter record confidential.",
+        "Search for your name on voter-record sites and request removal where it is offered."
+      ],
+      "sources": ["voter-registration"]
+    },
+    {
+      "id": "records", "group": "feed", "time": "1–3 hours",
+      "title": "Get your home address off property, business and licence records",
+      "why": "Deeds, business filings and professional licences are the hardest records to undo and are copied by every broker.",
+      "steps": [
+        "Ask the county recorder or assessor whether you qualify to have your name or address redacted.",
+        "Replace your home address on business filings (use a registered agent), professional licences and domain registrations.",
+        "For your next home purchase, ask a lawyer about buying through a trust. Deeds already filed stay public."
+      ],
+      "sources": ["county-property-records", "business-registrations", "professional-licenses", "whois-domain-privacy"]
+    },
+    {
+      "id": "school", "group": "feed", "time": "15 minutes per child, every year", "only": "kids",
+      "title": "Children: opt out of school directory information",
+      "why": "Schools may release a child’s name, address, phone number and date of birth as “directory information” unless a parent opts out in writing.",
+      "steps": [
+        "Write to each school at the start of every school year asking to opt out of directory information under FERPA.",
+        "Decline listings in printed directories, team rosters and yearbook contact pages."
+      ],
+      "sources": ["school-sports-rosters"],
+      "links": [{ "label": "US Department of Education: student privacy", "url": "https://studentprivacy.ed.gov/" }]
+    },
+    {
+      "id": "social", "group": "lock", "time": "1 hour per person",
+      "title": "Lock down social media for the whole household",
+      "why": "People-search sites copy public profiles, and a relative’s public account gives away your town, school and routine as surely as your own.",
+      "steps": [
+        "Make accounts private and hide friend lists.",
+        "Remove home town, school and workplace; switch off location tags.",
+        "Delete old posts that show the house, the car or the school.",
+        "Do the same on teenagers’ accounts and ask close relatives to do theirs."
+      ],
+      "view": "sources", "viewCat": "social", "viewLabel": "Open the social media steps"
+    },
+    {
+      "id": "phone", "group": "lock", "time": "30–45 minutes",
+      "title": "Protect your phone numbers",
+      "why": "A phone number is a lookup key to your name and address, and a stolen number unlocks your accounts.",
+      "steps": [
+        "Ask your carrier to add a SIM lock or port-out PIN and an account PIN.",
+        "Use a second number for sign-ups, deliveries and school forms.",
+        "Tell your carrier not to share your account data for marketing."
+      ],
+      "sources": ["verizon-cpni", "att-cpni", "tmobile-cpni", "do-not-call"]
+    },
+    {
+      "id": "freeze", "group": "lock", "time": "45–60 minutes per adult",
+      "title": "Freeze credit for every family member, children included",
+      "why": "It does not hide an address, but it stops someone opening accounts with what brokers and breaches have already exposed. Freezes are free.",
+      "steps": [
+        "Place a freeze at Equifax, Experian and TransUnion.",
+        "Add the smaller agencies: Innovis, ChexSystems, NCTUE and LexisNexis.",
+        "For a child, each agency asks for proof that you are the parent; expect to send it by post."
+      ],
+      "sources": ["equifax-credit-freeze", "experian-credit-freeze", "transunion-credit-freeze", "innovis", "chexsystems", "nctue", "sagestream"]
+    },
+    {
+      "id": "breach", "group": "lock", "time": "30–60 minutes",
+      "title": "Check for breached passwords and turn on two-step sign-in",
+      "why": "Leaked email and phone pairs feed the same lookups and let strangers into accounts that hold your address.",
+      "steps": [
+        "Check every family email address for breaches.",
+        "Change any password that was reused, and use a password manager.",
+        "Turn on two-step sign-in with an authenticator app for email, banking and social media."
+      ],
+      "sources": ["have-i-been-pwned", "mozilla-monitor"]
+    },
+    {
+      "id": "wholesale", "group": "lock", "time": "30–45 minutes",
+      "title": "Tell the wholesalers to delete",
+      "why": "Companies such as LexisNexis and Acxiom supply the sites above. Opting out has a limited effect downstream, so it ranks below the public sites, but it is quick with the Email blitz.",
+      "steps": [
+        "Open the Email blitz and send the ready-written deletion requests.",
+        "Request your free LexisNexis file to see what they hold."
+      ],
+      "sources": ["lexisnexis-consumer-disclosure", "lexisnexis-optout"],
+      "view": "blitz", "viewLabel": "Open the email blitz"
+    },
+    {
+      "id": "quarterly", "group": "keep", "time": "30 minutes each quarter",
+      "title": "Scan again every three months, and after any move",
+      "why": "Listings return when a broker buys new records. A move, a new utility account, a voter registration, a home purchase or a name change all create them.",
+      "steps": [
+        "Set the re-scan reminder in Tools.",
+        "After a move or a name change, add the new details in Family and run a deep scan."
+      ],
+      "view": "tools", "viewLabel": "Set the reminder"
+    },
+    {
+      "id": "rights", "group": "keep", "time": "30 minutes",
+      "title": "Check whether a stronger law covers your family",
+      "why": "Some people have a legal right to fast removal that brokers must obey.",
+      "steps": [
+        "New Jersey: judges, prosecutors, police and their households can demand removal within 10 business days under Daniel’s Law.",
+        "Federal judges and their families are covered by a separate federal law.",
+        "Several other states protect officials, and some counties redact property records for eligible people. Search for your state’s name with “address confidentiality” and “public official privacy”.",
+        "Residents of states with privacy laws can demand deletion from any company; Unlist’s deletion emails cite that right."
+      ]
+    }
+  ]
+}

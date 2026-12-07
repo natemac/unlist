@@ -1,0 +1,26 @@
+Unlist
+Copyright (c) 2026 Unlist contributors. Licensed under the MIT License (see LICENSE).
+
+This product includes data from third parties:
+
+1. Broker automation recipes in data/recipes.json (how to search a people-search site and how to submit its
+   opt-out form, including a few short page helper scripts) are imported from DuckDuckGo's Personal Information
+   Removal broker definitions:
+     https://github.com/duckduckgo/apple-browsers
+     SharedPackages/DataBrokerProtectionCore/Sources/DataBrokerProtectionCore/BundleResources/JSON
+   Copyright (c) Duck Duck Go, Inc. Licensed under the Apache License, Version 2.0
+   (https://www.apache.org/licenses/LICENSE-2.0). Changes: retired and test brokers removed, comments stripped,
+   embedded scripts moved to a separate table, two brokers skipped by Unlist's script screen. See
+   tools/import-recipes.mjs. The engine that runs these recipes (ext/pir.js, js/engine.js, js/pirlib.js) is
+   Unlist's own code and is not derived from DuckDuckGo's implementation.
+
+2. The optional "extended" email list in data/brokers-extended.json (contact addresses of data brokers) is compiled
+   from open community lists, keeping only entries whose licence allows redistribution (see
+   tools/import-broker-emails.mjs):
+     - drumandbytes/delistd, data/brokers.yaml (MIT License)  https://github.com/drumandbytes/delistd
+     - Datenanfragen.de data companies, data/companies/*.json (CC0-1.0 / public domain)  https://github.com/datenanfragen/data
+     - thumpersecure/opt-out-manual-2026, docs/data.js (The Unlicense / public domain)
+   Entries that appear only in US state registry exports (California, Vermont) are left out because the terms of those
+   exports are unclear.
+
+Unlist is not affiliated with or endorsed by DuckDuckGo or by any data broker it lists.

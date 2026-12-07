@@ -1,0 +1,1630 @@
+[
+ {
+  "domain": "truepeoplesearch.com",
+  "name": "TruePeopleSearch",
+  "family": "PeopleFinders cluster (linked by DuckDuckGo PIR parent mapping; common ownership of the free sites not confirmed)",
+  "tier": 1,
+  "why": "Shows full reports free without login and appeared in Google name+city results for both Privacy Guides test subjects; DuckDuckGo treats a PeopleFinders opt-out as covering it, so re-scan after the parent opt-out and use its own /removal form if still listed.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "fullAddress",
+   "addressHistory",
+   "phones",
+   "emails",
+   "relatives",
+   "associates"
+  ],
+  "coveredByOptOutAt": "peoplefinders.com"
+ },
+ {
+  "domain": "fastpeoplesearch.com",
+  "name": "FastPeopleSearch",
+  "family": "PeopleFinders cluster (linked by DuckDuckGo PIR parent mapping; common ownership of the free sites not confirmed)",
+  "tier": 1,
+  "why": "Free results list full street addresses plus relatives and aliases, ranks in Google for name+city, and is marked high priority by BADBOOL.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "cityState",
+   "fullAddress",
+   "addressHistory",
+   "phones",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "peoplefinders.com"
+ },
+ {
+  "domain": "peoplefinders.com",
+  "name": "PeopleFinders",
+  "family": "PeopleFinders cluster (linked by DuckDuckGo PIR parent mapping; common ownership of the free sites not confirmed)",
+  "tier": 1,
+  "why": "Parent opt-out that DuckDuckGo's removal engine uses to clear about a dozen free sites at once, so it is the best first request in this cluster.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "searchpeoplefree.com",
+  "name": "SearchPeopleFree",
+  "family": "PeopleFinders cluster (linked by DuckDuckGo PIR parent mapping; common ownership of the free sites not confirmed)",
+  "tier": 1,
+  "why": "Free results expose full addresses and phone lists without login.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "cityState",
+   "fullAddress",
+   "addressHistory",
+   "phones",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "peoplefinders.com"
+ },
+ {
+  "domain": "cyberbackgroundchecks.com",
+  "name": "CyberBackgroundChecks",
+  "family": "PeopleFinders cluster (linked by DuckDuckGo PIR parent mapping; common ownership of the free sites not confirmed)",
+  "tier": 1,
+  "why": "Free results expose full street addresses, aliases and relatives without login.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "fullAddress",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "peoplefinders.com"
+ },
+ {
+  "domain": "smartbackgroundchecks.com",
+  "name": "SmartBackgroundChecks",
+  "family": "PeopleFinders cluster (linked by DuckDuckGo PIR parent mapping; common ownership of the free sites not confirmed)",
+  "tier": 1,
+  "why": "Marked crucial by BADBOOL, which notes its opt-out likely also clears PeopleFinders.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "peoplefinders.com"
+ },
+ {
+  "domain": "usphonebook.com",
+  "name": "USPhoneBook",
+  "family": "PeopleFinders cluster (linked by DuckDuckGo PIR parent mapping; common ownership of the free sites not confirmed)",
+  "tier": 1,
+  "why": "Free reverse-phone lookup that ties a number to a name and location and showed in Google results for both Privacy Guides test subjects.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory",
+   "phones",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "peoplefinders.com"
+ },
+ {
+  "domain": "spokeo.com",
+  "name": "Spokeo",
+  "family": "Spokeo",
+  "tier": 1,
+  "why": "One of the largest people-search brands with strong Google ranking; each listing needs its own URL-based opt-out with captcha and email confirmation.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "whitepages.com",
+  "name": "Whitepages",
+  "family": "Whitepages",
+  "tier": 1,
+  "why": "Highest-profile directory brand, ranks in Google, and its standard opt-out needs an automated phone call (a Zendesk ticket form is the alternative); Premium listings may persist.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory",
+   "phones",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "beenverified.com",
+  "name": "BeenVerified",
+  "family": "BeenVerified / The Lifetime Value Co.",
+  "tier": 1,
+  "why": "Parent of at least six brands; opt-out is limited to one per email address and sits behind a bot check, and DuckDuckGo dropped automated support in July 2026.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "intelius.com",
+  "name": "Intelius",
+  "family": "PeopleConnect",
+  "tier": 1,
+  "why": "PeopleConnect's Suppression Center is one request covering Intelius, TruthFinder, Instant Checkmate and US Search, but it must be done by the person (PeopleConnect rejects DeleteMe's agent requests and EasyOptOuts cannot automate it).",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "suppression.peopleconnect.us"
+ },
+ {
+  "domain": "thatsthem.com",
+  "name": "ThatsThem",
+  "family": "Independent",
+  "tier": 1,
+  "why": "Free site marked crucial by BADBOOL and present in Google results for both Privacy Guides test subjects.",
+  "exposesFree": [
+   "name",
+   "age",
+   "fullAddress",
+   "phones",
+   "emails"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "checkpeople.com",
+  "name": "CheckPeople",
+  "family": "Independent",
+  "tier": 1,
+  "why": "Marked crucial by BADBOOL and one of the three hardest sites for removal services in the Consumer Reports study; opt-out requires full legal name and birthdate.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "radaris.com",
+  "name": "Radaris",
+  "family": "Radaris network (Bitseller Expert Ltd; membership partly inferred)",
+  "tier": 1,
+  "why": "Historically top-ranked and notorious for ignoring opt-outs; domain was court-transferred to Atlas Data Privacy in Aug 2026 and one report says it returned in late Nov 2026, so check live status before acting.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "clustal.org",
+  "name": "Clustal",
+  "family": "Repurposed-domain people-search mirrors (Clustal type; owner unknown)",
+  "tier": 1,
+  "why": "Marked crucial by BADBOOL; free results expose full address, email and phone lists, and each listing needs a separate email address to opt out.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "fullAddress",
+   "phones",
+   "emails",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "menstoppingviolence.org",
+  "name": "Men Stopping Violence (people-search pages)",
+  "family": "Repurposed-domain people-search mirrors (Clustal type; owner unknown)",
+  "tier": 1,
+  "why": "Marked crucial by BADBOOL; runs the same URL-plus-email-confirmation opt-out as Clustal.",
+  "exposesFree": [
+   "name",
+   "cityState",
+   "fullAddress",
+   "phones"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "familytreenow.com",
+  "name": "FamilyTreeNow",
+  "family": "Independent",
+  "tier": 1,
+  "why": "Marked high priority by BADBOOL; free genealogy-style people search with addresses and relatives.",
+  "exposesFree": [
+   "name",
+   "age",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "advancedbackgroundchecks.com",
+  "name": "Advanced Background Checks",
+  "family": "PeopleFinders cluster (linked by DuckDuckGo PIR parent mapping; common ownership of the free sites not confirmed)",
+  "tier": 2,
+  "why": "On the Privacy Guides high-priority list; free teaser shows locations, aliases and relatives.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "peoplefinders.com"
+ },
+ {
+  "domain": "peoplesearchnow.com",
+  "name": "PeopleSearchNow",
+  "family": "PeopleFinders cluster (linked by DuckDuckGo PIR parent mapping; common ownership of the free sites not confirmed)",
+  "tier": 2,
+  "why": "Free teaser with locations and relatives; cleared through the PeopleFinders parent in DuckDuckGo's mapping.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "peoplefinders.com"
+ },
+ {
+  "domain": "usa-people-search.com",
+  "name": "USA People Search",
+  "family": "PeopleFinders cluster (linked by DuckDuckGo PIR parent mapping; common ownership of the free sites not confirmed)",
+  "tier": 2,
+  "why": "Free teaser with locations, aliases and relatives; cleared through the PeopleFinders parent in DuckDuckGo's mapping.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "peoplefinders.com"
+ },
+ {
+  "domain": "411.com",
+  "name": "411.com",
+  "family": "Whitepages",
+  "tier": 2,
+  "why": "Owned by Whitepages and uses the same suppression request; appeared in Google results in the Privacy Guides test.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "whitepages.com"
+ },
+ {
+  "domain": "peoplesearch.com",
+  "name": "PeopleSearch.com",
+  "family": "Whitepages",
+  "tier": 2,
+  "why": "Uses the Whitepages privacy request form and appeared in Google results in the Privacy Guides test.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": "whitepages.com"
+ },
+ {
+  "domain": "freepeopledirectory.com",
+  "name": "FreePeopleDirectory",
+  "family": "Spokeo",
+  "tier": 2,
+  "why": "Spokeo front end; BADBOOL and DuckDuckGo both route its removal to the Spokeo opt-out.",
+  "exposesFree": [
+   "name",
+   "aliases",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "spokeo.com"
+ },
+ {
+  "domain": "anywho.com",
+  "name": "AnyWho",
+  "family": "Spokeo",
+  "tier": 2,
+  "why": "DuckDuckGo routes removal to Spokeo while Optery's directory still points to Intelius, so verify which opt-out the live site links to.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "spokeo.com"
+ },
+ {
+  "domain": "peoplelooker.com",
+  "name": "PeopleLooker",
+  "family": "BeenVerified / The Lifetime Value Co.",
+  "tier": 2,
+  "why": "BeenVerified sister brand; treat as covered by the parent but re-scan, since one guide says each brand has its own form.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": "beenverified.com"
+ },
+ {
+  "domain": "peoplesmart.com",
+  "name": "PeopleSmart",
+  "family": "BeenVerified / The Lifetime Value Co.",
+  "tier": 2,
+  "why": "BeenVerified-owned brand per BADBOOL.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": "beenverified.com"
+ },
+ {
+  "domain": "neighborwho.com",
+  "name": "NeighborWho",
+  "family": "BeenVerified / The Lifetime Value Co.",
+  "tier": 2,
+  "why": "BeenVerified property and neighbor lookup that ties owners to addresses.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "property"
+  ],
+  "coveredByOptOutAt": "beenverified.com"
+ },
+ {
+  "domain": "truthfinder.com",
+  "name": "TruthFinder",
+  "family": "PeopleConnect",
+  "tier": 2,
+  "why": "PeopleConnect brand covered by the Suppression Center and heavily advertised as a sponsored link on other people-search sites.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "suppression.peopleconnect.us"
+ },
+ {
+  "domain": "instantcheckmate.com",
+  "name": "Instant Checkmate",
+  "family": "PeopleConnect",
+  "tier": 2,
+  "why": "PeopleConnect brand covered by the Suppression Center.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "suppression.peopleconnect.us"
+ },
+ {
+  "domain": "ussearch.com",
+  "name": "US Search",
+  "family": "PeopleConnect",
+  "tier": 2,
+  "why": "PeopleConnect brand covered by the Suppression Center.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "suppression.peopleconnect.us"
+ },
+ {
+  "domain": "zabasearch.com",
+  "name": "ZabaSearch",
+  "family": "PeopleConnect",
+  "tier": 2,
+  "why": "Intelius-owned per BADBOOL and Optery lists the PeopleConnect suppression URL, but one guide says it is not named in the Suppression Center text, so verify after opting out.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "phones"
+  ],
+  "coveredByOptOutAt": "suppression.peopleconnect.us"
+ },
+ {
+  "domain": "mylife.com",
+  "name": "MyLife",
+  "family": "Independent",
+  "tier": 2,
+  "why": "Marked crucial by BADBOOL but removal often needs a phone call or ID, and DuckDuckGo dropped automated support in July 2026.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "cityState",
+   "addressHistory"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "nationalpublicdata.com",
+  "name": "National Public Data",
+  "family": "Independent",
+  "tier": 2,
+  "why": "Free results list full addresses and relatives; EPIC's 2026 report says it offers no opt-out of sale.",
+  "exposesFree": [
+   "name",
+   "age",
+   "fullAddress",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "voterrecords.com",
+  "name": "VoterRecords",
+  "family": "Independent",
+  "tier": 2,
+  "why": "Republishes voter-file data tied to a home address; opt-out is a per-record form.",
+  "exposesFree": [
+   "name",
+   "age",
+   "fullAddress",
+   "voterRecord",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "information.com",
+  "name": "Information.com",
+  "family": "Independent",
+  "tier": 2,
+  "why": "Appeared in Google name+city results for both Privacy Guides test subjects.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "publicdatausa.com",
+  "name": "PublicDataUSA",
+  "family": "Independent",
+  "tier": 2,
+  "why": "One of the three hardest sites for removal services in the Consumer Reports study.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "peekyou.com",
+  "name": "PeekYou",
+  "family": "Independent",
+  "tier": 2,
+  "why": "Still ranked in Google after three months in the Privacy Guides test and is on Optery's hard-to-remove list.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "socialProfiles"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "idcrawl.com",
+  "name": "IDCrawl",
+  "family": "Independent",
+  "tier": 2,
+  "why": "Still ranked in Google after three months in the Privacy Guides test; aggregates social profiles and people-search links.",
+  "exposesFree": [
+   "name",
+   "cityState",
+   "socialProfiles",
+   "photos"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "blockshopper.com",
+  "name": "BlockShopper",
+  "family": "Independent",
+  "tier": 2,
+  "why": "Property-sale pages naming owners at their street address persisted in Google in the Privacy Guides test.",
+  "exposesFree": [
+   "name",
+   "fullAddress",
+   "property"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "veripages.com",
+  "name": "Veripages",
+  "family": "Radaris network (Bitseller Expert Ltd; membership partly inferred)",
+  "tier": 2,
+  "why": "Radaris-style opt-out (profile URL, captcha, email link) and still active in DuckDuckGo's broker list in Dec 2026; one list of the court-transferred domains includes it, so check live status.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "infotracer.com",
+  "name": "InfoTracer",
+  "family": "InfoPay (InfoTracer)",
+  "tier": 2,
+  "why": "On the Privacy Guides high-priority list; InfoPay parent whose removal endpoint is shared by dozens of state-records and arrest-records sites.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "spyfly.com",
+  "name": "SpyFly",
+  "family": "KidsLiveSafe / SpyFly network",
+  "tier": 2,
+  "why": "On the Privacy Guides high-priority test list; opt-out asks for name, age, address and email.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "kidslivesafe.com"
+ },
+ {
+  "domain": "kidslivesafe.com",
+  "name": "KidsLiveSafe",
+  "family": "KidsLiveSafe / SpyFly network",
+  "tier": 2,
+  "why": "Parent for SpyFly, PublicDataCheck, PublicRecordReports and SearchPublicRecords in DuckDuckGo's mapping.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "privatereports.com",
+  "name": "PrivateReports",
+  "family": "PrivateReports mirror network",
+  "tier": 2,
+  "why": "Parent for 14 mirror domains in DuckDuckGo's mapping; captcha on both search and opt-out plus email confirmation.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "propertyrecord.com",
+  "name": "PropertyRecord",
+  "family": "PropertyRecord mirror network",
+  "tier": 2,
+  "why": "Parent for six mirror domains in DuckDuckGo's mapping; captcha on opt-out.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "gladiknow.com",
+  "name": "Glad I Know",
+  "family": "Independent",
+  "tier": 2,
+  "why": "Free results show a full address; on the Privacy Guides high-priority test list.",
+  "exposesFree": [
+   "name",
+   "fullAddress"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "spydialer.com",
+  "name": "SpyDialer",
+  "family": "Independent",
+  "tier": 2,
+  "why": "Free reverse-phone and address lookup that returns a full address.",
+  "exposesFree": [
+   "name",
+   "age",
+   "fullAddress",
+   "phones"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "pimeyes.com",
+  "name": "PimEyes",
+  "family": "Independent",
+  "tier": 2,
+  "why": "Face search engine that links a photo to web pages; opt-out requires a face image plus redacted photo ID.",
+  "exposesFree": [
+   "photos"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "facecheck.id",
+  "name": "FaceCheck.ID",
+  "family": "Independent",
+  "tier": 2,
+  "why": "Face search across social media; opt-out requires ID or a verification selfie.",
+  "exposesFree": [
+   "photos",
+   "socialProfiles"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "lexisnexis.com",
+  "name": "LexisNexis Risk Solutions (Accurint)",
+  "family": "Upstream / wholesale",
+  "tier": 2,
+  "why": "Wholesale source for background-check resellers; anyone can get a free file disclosure and freeze, but public-records suppression needs proof of eligibility and does not force downstream sites to delete.",
+  "exposesFree": [],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "acxiom.com",
+  "name": "Acxiom",
+  "family": "Upstream / wholesale",
+  "tier": 2,
+  "why": "Marked high priority by BADBOOL; marketing-data wholesaler with a self-service US opt-out that takes about two weeks.",
+  "exposesFree": [],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "transunion.com",
+  "name": "TransUnion (TLOxp)",
+  "family": "Upstream / wholesale",
+  "tier": 2,
+  "why": "Sells credit-header-derived identity and address data to licensed investigators through TLOxp; no general consumer opt-out was found beyond state-law requests and the credit freeze.",
+  "exposesFree": [],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "fastbackgroundcheck.com",
+  "name": "FastBackgroundCheck",
+  "family": "PeopleFinders cluster (linked by DuckDuckGo PIR parent mapping; common ownership of the free sites not confirmed)",
+  "tier": 3,
+  "why": "Lower-traffic member of the PeopleFinders-linked cluster.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "peoplefinders.com"
+ },
+ {
+  "domain": "usatrace.com",
+  "name": "USATrace",
+  "family": "PeopleFinders cluster (linked by DuckDuckGo PIR parent mapping; common ownership of the free sites not confirmed)",
+  "tier": 3,
+  "why": "Lower-traffic member of the PeopleFinders-linked cluster; removal is via a contact form.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "peoplefinders.com"
+ },
+ {
+  "domain": "privateeye.com",
+  "name": "PrivateEye",
+  "family": "PeopleFinders cluster (linked by DuckDuckGo PIR parent mapping; common ownership of the free sites not confirmed)",
+  "tier": 3,
+  "why": "Listed as a PeopleFinders mirror site by DuckDuckGo and as a Confi-Chek brand in an older Air Force guide.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "peoplefinders.com"
+ },
+ {
+  "domain": "publicrecordsnow.com",
+  "name": "PublicRecordsNow",
+  "family": "PeopleFinders cluster (linked by DuckDuckGo PIR parent mapping; common ownership of the free sites not confirmed)",
+  "tier": 3,
+  "why": "Listed as a PeopleFinders mirror site by DuckDuckGo.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "peoplefinders.com"
+ },
+ {
+  "domain": "callersmart.com",
+  "name": "CallerSmart",
+  "family": "Spokeo",
+  "tier": 3,
+  "why": "Listed as a Spokeo mirror site in DuckDuckGo's broker file.",
+  "exposesFree": [
+   "name",
+   "phones"
+  ],
+  "coveredByOptOutAt": "spokeo.com"
+ },
+ {
+  "domain": "ownerly.com",
+  "name": "Ownerly",
+  "family": "BeenVerified / The Lifetime Value Co.",
+  "tier": 3,
+  "why": "BeenVerified home-value brand that uses the parent opt-out.",
+  "exposesFree": [
+   "name",
+   "property"
+  ],
+  "coveredByOptOutAt": "beenverified.com"
+ },
+ {
+  "domain": "numberguru.com",
+  "name": "NumberGuru",
+  "family": "BeenVerified / The Lifetime Value Co.",
+  "tier": 3,
+  "why": "BeenVerified reverse-phone brand.",
+  "exposesFree": [
+   "name",
+   "phones"
+  ],
+  "coveredByOptOutAt": "beenverified.com"
+ },
+ {
+  "domain": "bumper.com",
+  "name": "Bumper",
+  "family": "BeenVerified / The Lifetime Value Co.",
+  "tier": 3,
+  "why": "Vehicle-history brand that EasyOptOuts reports as covered by BeenVerified.",
+  "exposesFree": [
+   "name"
+  ],
+  "coveredByOptOutAt": "beenverified.com"
+ },
+ {
+  "domain": "classmates.com",
+  "name": "Classmates",
+  "family": "PeopleConnect",
+  "tier": 3,
+  "why": "PeopleConnect property holding yearbook photos; removal means cancelling the account rather than a suppression request.",
+  "exposesFree": [
+   "name",
+   "photos"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "addresses.com",
+  "name": "Addresses.com",
+  "family": "PeopleConnect",
+  "tier": 3,
+  "why": "Intelius-operated site whose opt-out points to the Intelius privacy center.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": "suppression.peopleconnect.us"
+ },
+ {
+  "domain": "publicrecords.com",
+  "name": "PublicRecords.com",
+  "family": "PeopleConnect",
+  "tier": 3,
+  "why": "Intelius-owned site per BADBOOL; Optery lists the PeopleConnect suppression URL.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": "suppression.peopleconnect.us"
+ },
+ {
+  "domain": "peoplefinder.com",
+  "name": "PeopleFinder.com",
+  "family": "PeopleConnect",
+  "tier": 3,
+  "why": "Intelius-owned site (not PeopleFinders.com); Optery lists the PeopleConnect suppression URL.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": "suppression.peopleconnect.us"
+ },
+ {
+  "domain": "rehold.com",
+  "name": "Rehold",
+  "family": "Radaris network (Bitseller Expert Ltd; membership partly inferred)",
+  "tier": 3,
+  "why": "Radaris address-lookup domain; it was among the domains transferred to Atlas Data Privacy and showed the court notice in late 2026.",
+  "exposesFree": [
+   "name",
+   "fullAddress",
+   "property"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "trustoria.com",
+  "name": "Trustoria",
+  "family": "Radaris network (Bitseller Expert Ltd; membership partly inferred)",
+  "tier": 3,
+  "why": "Radaris professional-directory domain included in the court-ordered transfer.",
+  "exposesFree": [
+   "name",
+   "cityState"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "centeda.com",
+  "name": "Centeda",
+  "family": "Radaris network (Bitseller Expert Ltd; membership partly inferred)",
+  "tier": 3,
+  "why": "Radaris-pattern site (same control/privacy opt-out flow) that DuckDuckGo retired from its list in July 2026.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "dataveria.com",
+  "name": "Dataveria",
+  "family": "Radaris network (Bitseller Expert Ltd; membership partly inferred)",
+  "tier": 3,
+  "why": "Radaris-pattern site on the Privacy Guides high-priority test list; DuckDuckGo retired it in Nov 2025.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "councilon.com",
+  "name": "Councilon",
+  "family": "Radaris network (Bitseller Expert Ltd; membership partly inferred)",
+  "tier": 3,
+  "why": "Radaris-pattern clone retired from DuckDuckGo's list in Nov 2025.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "kwold.com",
+  "name": "Kwold",
+  "family": "Radaris network (Bitseller Expert Ltd; membership partly inferred)",
+  "tier": 3,
+  "why": "Radaris-pattern clone retired from DuckDuckGo's list in Nov 2025.",
+  "exposesFree": [
+   "name",
+   "age",
+   "aliases",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "homemetry.com",
+  "name": "Homemetry",
+  "family": "Radaris network (Bitseller Expert Ltd; membership partly inferred)",
+  "tier": 3,
+  "why": "Address-lookup site tagged with the Radaris network in KrebsOnSecurity reporting; link not otherwise confirmed.",
+  "exposesFree": [
+   "name",
+   "fullAddress"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "clustrmaps.com",
+  "name": "ClustrMaps",
+  "family": "Neighbor.report / ClustrMaps network",
+  "tier": 3,
+  "why": "Showed full address and phone free, but was reported switched off by Sept 2026 and DuckDuckGo retired it in June 2026.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "fullAddress",
+   "phones",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "neighbor.report"
+ },
+ {
+  "domain": "neighbor.report",
+  "name": "Neighbor.report",
+  "family": "Neighbor.report / ClustrMaps network",
+  "tier": 3,
+  "why": "Parent for ClustrMaps and OfficialUSA in DuckDuckGo's mapping; retired from that list in June 2026.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "fullAddress",
+   "phones",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "officialusa.com",
+  "name": "OfficialUSA",
+  "family": "Neighbor.report / ClustrMaps network",
+  "tier": 3,
+  "why": "Same network as ClustrMaps; retired from DuckDuckGo's list in June 2026.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "fullAddress",
+   "phones",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "neighbor.report"
+ },
+ {
+  "domain": "nuwber.com",
+  "name": "Nuwber",
+  "family": "Independent",
+  "tier": 3,
+  "why": "BADBOOL removed it on Oct 31, 2026 because it appears to no longer exist.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "privaterecords.net",
+  "name": "PrivateRecords.net",
+  "family": "PrivateReports mirror network",
+  "tier": 3,
+  "why": "PrivateReports mirror domain.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "privatereports.com"
+ },
+ {
+  "domain": "peoplesearcher.com",
+  "name": "PeopleSearcher",
+  "family": "PrivateReports mirror network",
+  "tier": 3,
+  "why": "PrivateReports mirror domain with captcha on search.",
+  "exposesFree": [
+   "name",
+   "age",
+   "addressHistory"
+  ],
+  "coveredByOptOutAt": "privatereports.com"
+ },
+ {
+  "domain": "truthrecord.org",
+  "name": "TruthRecord",
+  "family": "PrivateReports mirror network",
+  "tier": 3,
+  "why": "PrivateReports mirror domain with captcha on search.",
+  "exposesFree": [
+   "name",
+   "age",
+   "addressHistory"
+  ],
+  "coveredByOptOutAt": "privatereports.com"
+ },
+ {
+  "domain": "weinform.org",
+  "name": "WeInform",
+  "family": "PrivateReports mirror network",
+  "tier": 3,
+  "why": "PrivateReports mirror domain with captcha on search.",
+  "exposesFree": [
+   "name",
+   "age",
+   "addressHistory"
+  ],
+  "coveredByOptOutAt": "privatereports.com"
+ },
+ {
+  "domain": "secretinfo.org",
+  "name": "SecretInfo",
+  "family": "PrivateReports mirror network",
+  "tier": 3,
+  "why": "PrivateReports mirror domain with captcha on search.",
+  "exposesFree": [
+   "name",
+   "age",
+   "addressHistory"
+  ],
+  "coveredByOptOutAt": "privatereports.com"
+ },
+ {
+  "domain": "backgroundcheckers.net",
+  "name": "BackgroundCheckers.net",
+  "family": "PrivateReports mirror network",
+  "tier": 3,
+  "why": "PrivateReports mirror domain.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "privatereports.com"
+ },
+ {
+  "domain": "mugshotlook.com",
+  "name": "MugshotLook",
+  "family": "PrivateReports mirror network",
+  "tier": 3,
+  "why": "PrivateReports mirror domain focused on arrest records.",
+  "exposesFree": [
+   "name",
+   "age",
+   "addressHistory",
+   "courtRecords"
+  ],
+  "coveredByOptOutAt": "privatereports.com"
+ },
+ {
+  "domain": "propertyrecs.com",
+  "name": "PropertyRecs",
+  "family": "PropertyRecord mirror network",
+  "tier": 3,
+  "why": "PropertyRecord mirror domain; BADBOOL lists its dashboard opt-out.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "propertyrecord.com"
+ },
+ {
+  "domain": "courtrec.com",
+  "name": "CourtRec",
+  "family": "PropertyRecord mirror network",
+  "tier": 3,
+  "why": "PropertyRecord mirror domain.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "propertyrecord.com"
+ },
+ {
+  "domain": "publicrecords.info",
+  "name": "PublicRecords.info",
+  "family": "PropertyRecord mirror network",
+  "tier": 3,
+  "why": "PropertyRecord mirror domain.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "propertyrecord.com"
+ },
+ {
+  "domain": "publicdatacheck.com",
+  "name": "PublicDataCheck",
+  "family": "KidsLiveSafe / SpyFly network",
+  "tier": 3,
+  "why": "KidsLiveSafe-network site with its own privacy-request page.",
+  "exposesFree": [
+   "name",
+   "age",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "kidslivesafe.com"
+ },
+ {
+  "domain": "publicrecordreports.com",
+  "name": "PublicRecordReports",
+  "family": "KidsLiveSafe / SpyFly network",
+  "tier": 3,
+  "why": "KidsLiveSafe-network site with its own privacy-request page.",
+  "exposesFree": [
+   "name",
+   "age",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "kidslivesafe.com"
+ },
+ {
+  "domain": "searchpublicrecords.com",
+  "name": "SearchPublicRecords",
+  "family": "KidsLiveSafe / SpyFly network",
+  "tier": 3,
+  "why": "KidsLiveSafe-network site with its own privacy-request page.",
+  "exposesFree": [
+   "name",
+   "age",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "kidslivesafe.com"
+ },
+ {
+  "domain": "peoplewhiz.com",
+  "name": "PeopleWhiz",
+  "family": "PeopleWhiz mirror network",
+  "tier": 3,
+  "why": "Parent of a dozen look-alike domains that DuckDuckGo retired between Nov 2025 and Nov 2026.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "peoplewhizr.com",
+  "name": "PeopleWhizr",
+  "family": "PeopleWhiz mirror network",
+  "tier": 3,
+  "why": "PeopleWhiz look-alike domain.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState",
+   "relatives"
+  ],
+  "coveredByOptOutAt": "peoplewhiz.com"
+ },
+ {
+  "domain": "staterecords.org",
+  "name": "StateRecords.org",
+  "family": "InfoPay (InfoTracer)",
+  "tier": 3,
+  "why": "InfoPay site with per-state subdomains that uses the InfoTracer removal endpoint.",
+  "exposesFree": [
+   "name",
+   "age",
+   "addressHistory",
+   "courtRecords"
+  ],
+  "coveredByOptOutAt": "infotracer.com"
+ },
+ {
+  "domain": "recordsfinder.com",
+  "name": "RecordsFinder",
+  "family": "InfoPay (InfoTracer)",
+  "tier": 3,
+  "why": "Uses the same opt-out path pattern as InfoTracer; InfoPay ownership inferred.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": "infotracer.com"
+ },
+ {
+  "domain": "searchquarry.com",
+  "name": "SearchQuarry",
+  "family": "InfoPay (InfoTracer)",
+  "tier": 3,
+  "why": "Uses the same members/removeMyData pattern as InfoTracer; InfoPay ownership inferred.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": "infotracer.com"
+ },
+ {
+  "domain": "unpan.org",
+  "name": "UNPAN (people-search pages)",
+  "family": "Repurposed-domain people-search mirrors (Clustal type; owner unknown)",
+  "tier": 3,
+  "why": "Repurposed domain running the same search and opt-out flow as Clustal, per BADBOOL.",
+  "exposesFree": [
+   "name",
+   "cityState"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "everyjoe.com",
+  "name": "EveryJoe",
+  "family": "Repurposed-domain people-search mirrors (Clustal type; owner unknown)",
+  "tier": 3,
+  "why": "Repurposed domain with a paste-the-URL opt-out, per BADBOOL.",
+  "exposesFree": [
+   "name",
+   "cityState"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "socialcatfish.com",
+  "name": "Social Catfish",
+  "family": "Independent",
+  "tier": 3,
+  "why": "Reverse-lookup service on Optery's hard-to-remove list.",
+  "exposesFree": [
+   "name",
+   "cityState",
+   "photos"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "unmask.com",
+  "name": "Unmask",
+  "family": "Independent",
+  "tier": 3,
+  "why": "People-search site with captcha and email-confirmed opt-out.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "peoplebyname.com",
+  "name": "PeopleByName",
+  "family": "Independent",
+  "tier": 3,
+  "why": "Directory with predictable name-based URLs and a per-record removal form.",
+  "exposesFree": [
+   "name",
+   "fullAddress",
+   "phones"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "unitedstatesphonebook.com",
+  "name": "United States Phone Book",
+  "family": "Independent",
+  "tier": 3,
+  "why": "Free landline directory showing name, full address and phone.",
+  "exposesFree": [
+   "name",
+   "fullAddress",
+   "phones"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "americaphonebook.com",
+  "name": "America Phonebook",
+  "family": "Independent",
+  "tier": 3,
+  "why": "Free landline directory showing name, full address and phone.",
+  "exposesFree": [
+   "name",
+   "fullAddress",
+   "phones"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "truepeoplesearch.net",
+  "name": "TruePeopleSearch.net",
+  "family": "Independent",
+  "tier": 3,
+  "why": "Look-alike of TruePeopleSearch that KrebsOnSecurity tied to a network run from China; opt-out is a Google Form.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "fastpeoplesearch.io",
+  "name": "FastPeopleSearch.io",
+  "family": "Independent",
+  "tier": 3,
+  "why": "Look-alike domain in the same network KrebsOnSecurity reported on.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "cocofinder.com",
+  "name": "CocoFinder",
+  "family": "Independent",
+  "tier": 3,
+  "why": "Affiliate-style people-search front end with its own removal form.",
+  "exposesFree": [
+   "name",
+   "cityState"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "searchbug.com",
+  "name": "Searchbug",
+  "family": "Independent",
+  "tier": 3,
+  "why": "Paid investigator-style lookup; removal is by contact form, phone or fax.",
+  "exposesFree": [],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "persopo.com",
+  "name": "Persopo",
+  "family": "Independent",
+  "tier": 3,
+  "why": "Background-check site whose email opt-out covers several subsidiaries.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "idtrue.com",
+  "name": "IDTrue",
+  "family": "Independent",
+  "tier": 3,
+  "why": "EasyOptOuts reports it as covered by the LexisNexis opt-out.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": "lexisnexis.com"
+ },
+ {
+  "domain": "backgroundalert.com",
+  "name": "BackgroundAlert",
+  "family": "Independent",
+  "tier": 3,
+  "why": "EasyOptOuts reports it as covered by the LexisNexis opt-out.",
+  "exposesFree": [
+   "name",
+   "age",
+   "cityState"
+  ],
+  "coveredByOptOutAt": "lexisnexis.com"
+ },
+ {
+  "domain": "zoominfo.com",
+  "name": "ZoomInfo",
+  "family": "Independent",
+  "tier": 3,
+  "why": "Business-contact broker exposing work email and phone; opt-out is by emailed code.",
+  "exposesFree": [
+   "name",
+   "employment",
+   "emails",
+   "phones"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "ancestry.com",
+  "name": "Ancestry",
+  "family": "Independent",
+  "tier": 3,
+  "why": "Genealogy records can include living people's past addresses; removal is by emailing record URLs.",
+  "exposesFree": [
+   "name",
+   "addressHistory",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "archives.com",
+  "name": "Archives.com",
+  "family": "Independent",
+  "tier": 3,
+  "why": "Records site that needs a free trial to search before opting out.",
+  "exposesFree": [
+   "name",
+   "addressHistory"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "familysearch.org",
+  "name": "FamilySearch",
+  "family": "Independent",
+  "tier": 3,
+  "why": "Free genealogy records; opt-out is a TrustArc form with email verification.",
+  "exposesFree": [
+   "name",
+   "relatives"
+  ],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "thomsonreuters.com",
+  "name": "Thomson Reuters CLEAR",
+  "family": "Upstream / wholesale",
+  "tier": 3,
+  "why": "Investigative database; suppression is limited to judges, officials, law enforcement and people who can show harm, with a state-law Do Not Sell link for others.",
+  "exposesFree": [],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "experian.com",
+  "name": "Experian",
+  "family": "Upstream / wholesale",
+  "tier": 3,
+  "why": "Credit bureau and header-data source; freeze and file disclosure are free but do not remove address data from downstream brokers.",
+  "exposesFree": [],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "equifax.com",
+  "name": "Equifax",
+  "family": "Upstream / wholesale",
+  "tier": 3,
+  "why": "Credit bureau that also services the NCTUE telecom and utility exchange; freeze is free.",
+  "exposesFree": [],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "innovis.com",
+  "name": "Innovis",
+  "family": "Upstream / wholesale",
+  "tier": 3,
+  "why": "Fourth credit bureau; add a freeze alongside the big three.",
+  "exposesFree": [],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "nctue.com",
+  "name": "NCTUE",
+  "family": "Upstream / wholesale",
+  "tier": 3,
+  "why": "Telecom and utility account exchange run by Equifax; consumers can get a disclosure and freeze.",
+  "exposesFree": [],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "cotality.com",
+  "name": "Cotality (formerly CoreLogic)",
+  "family": "Upstream / wholesale",
+  "tier": 3,
+  "why": "Property-records wholesaler; opt-out is limited to residents of states with privacy laws.",
+  "exposesFree": [],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "data-axle.com",
+  "name": "Data Axle",
+  "family": "Upstream / wholesale",
+  "tier": 3,
+  "why": "Marketing and directory-data wholesaler; no people-search display of its own.",
+  "exposesFree": [],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "epsilon.com",
+  "name": "Epsilon",
+  "family": "Upstream / wholesale",
+  "tier": 3,
+  "why": "Marketing-data wholesaler that EPIC found requires multiple separate forms to opt out fully.",
+  "exposesFree": [],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "usinfosearch.com",
+  "name": "USinfoSearch",
+  "family": "Upstream / wholesale",
+  "tier": 3,
+  "why": "Credit-header reseller whose client accounts were abused by a doxxing service, per KrebsOnSecurity and 404 Media.",
+  "exposesFree": [],
+  "coveredByOptOutAt": null
+ },
+ {
+  "domain": "tracers.com",
+  "name": "Tracers",
+  "family": "Upstream / wholesale",
+  "tier": 3,
+  "why": "Investigator-facing wholesale lookup; no opt-out evidence was found in this research.",
+  "exposesFree": [],
+  "coveredByOptOutAt": null
+ }
+]

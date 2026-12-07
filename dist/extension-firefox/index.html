@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Unlist – free family data removal helper</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <button class="brand" data-act="nav" data-v="dashboard" aria-label="Unlist home"><span class="logo" aria-hidden="true">⌫</span> Unlist</button>
+  <nav aria-label="Main">
+    <button data-act="nav" data-v="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Dashboard</span></button>
+    <button data-act="nav" data-v="family"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .6 3.5 2.2 3.5 5"/></svg><span>Family</span></button>
+    <button data-act="nav" data-v="scan"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Scan</span></button>
+    <button data-act="nav" data-v="sweep"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l6-6M14 4l6 6-8 8-6-6 8-8z"/></svg><span>Sweep</span></button>
+    <button data-act="nav" data-v="sources"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>All sources</span></button>
+    <button data-act="nav" data-v="blitz"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email blitz</span></button>
+    <button data-act="nav" data-v="plan"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Safety plan</span></button>
+    <button data-act="nav" data-v="tools"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.5-8.5z"/></svg><span>Tools</span></button>
+    <button data-act="nav" data-v="about"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg><span>About</span></button>
+  </nav>
+</aside>
+<div class="mainwrap">
+  <header class="topbar card"><div><b id="pagetitle">Dashboard</b><small id="crumb"></small></div>
+    <div class="tb-actions"><button class="btn soft sm" id="theme" data-act="theme" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span>Dark theme</span></button>
+    <button class="btn danger-soft sm" data-act="nav" data-v="tools">Backup and erase</button></div></header>
+  <main id="main"></main>
+  <footer>Free &amp; open source (MIT). Your information never leaves this browser. <span id="ver"></span></footer>
+</div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="data/sources.js"></script>
+<script src="data/recipes.js"></script>
+<script src="data/brokers-extended.js"></script>
+<script src="js/variants.js"></script>
+<script src="js/pirlib.js"></script>
+<script src="js/match.js"></script>
+<script src="js/app.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/scanui.js"></script>
+<script src="js/blitzext.js"></script>
+</body>
+</html>
