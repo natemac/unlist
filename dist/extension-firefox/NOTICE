@@ -1,5 +1,6 @@
 Unlist
-Copyright (c) 2026 Unlist contributors. Licensed under the MIT License (see LICENSE).
+Copyright (c) 2026 natemac and Unlist contributors. Licensed under the MIT License (see LICENSE).
+Third-party data keeps its own licence; the Apache License 2.0 text is in LICENSES/Apache-2.0.txt.
 
 This product includes data from third parties:
 
@@ -11,7 +12,8 @@ This product includes data from third parties:
    Copyright (c) Duck Duck Go, Inc. Licensed under the Apache License, Version 2.0
    (https://www.apache.org/licenses/LICENSE-2.0). Changes: retired and test brokers removed, comments stripped,
    embedded scripts moved to a separate table, two brokers skipped by Unlist's script screen. See
-   tools/import-recipes.mjs. The engine that runs these recipes (ext/pir.js, js/engine.js, js/pirlib.js) is
+   tools/import-recipes.mjs. Five brokers were added on 2026-12-07 from commit 8b563da; for gladiknow.com only the
+   search step was imported. The engine that runs these recipes (ext/pir.js, js/engine.js, js/pirlib.js) is
    Unlist's own code and is not derived from DuckDuckGo's implementation.
 
 2. The optional "extended" email list in data/brokers-extended.json (contact addresses of data brokers) is compiled

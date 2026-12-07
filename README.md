@@ -170,6 +170,11 @@ Other limits:
   removed, only limited; the safety plan covers them.
 - Firefox and phones are not supported by the extension.
 
+### What changed in 0.4.15
+
+- Five more sites from DuckDuckGo's definitions (commit 8b563da): MyLife, Nictusa, Public Information Services, Quick Public Records, and Glad I Know. Glad I Know is search-only; its removal is guided, because the imported removal steps prepare a CAPTCHA for automatic solving, which Unlist never does.
+- The summary lists each company's mirror sites (same records under another address) under its group.
+
 ### What changed in 0.4.14
 
 - PeopleFinders: the opt-out page has two identical "Next" buttons; Unlist presses the first.

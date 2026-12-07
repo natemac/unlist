@@ -270,6 +270,7 @@ input.needed{outline:2px solid var(--possible);outline-offset:2px}
 .ownrow .c-act{display:flex;justify-content:flex-end;gap:6px}
 .ownrow{grid-template-columns:minmax(130px,1.4fr) minmax(70px,.7fr) minmax(110px,.8fr) minmax(140px,2fr) 210px}
 @media (max-width:720px){.ownrow{grid-template-columns:1fr auto}}
+.grpmirrors{margin:4px 14px 10px;color:var(--muted,#6b7080)}
 </style>
 </head>
 <body>
@@ -3380,6 +3381,8 @@ window.UNLIST_BROKERS_EXT = {"version":"2026-12-05","brokers":[["01Advertising I
   const cdOf = st => (st.scan && st.scan.cooldownUntil) || 0;
   const timeOf = ms => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   /** The sites a person was found on, grouped by the company whose one removal form covers them: the company is the header with the buttons, its sites sit below it. */
+  /** Mirror sites (same records under another address) of the company whose form a group uses, and of the sites in it. */
+  const mirrorsOf = g => { const out = new Set(); [g.recipe].concat(g.sites.map(x => E.recipeFor(x.s))).filter(Boolean).forEach(r => (r.mirrorSites || []).forEach(m => out.add(m.url))); return [...out].sort(); };
   function groupsHtml(p, TP) {
     const groups = new Map(), tm = testMode();
     for (const x of TP.by.found || []) { const s = x[1], st = x[2], r = V.hasName(p) ? E.optOutRecipe(s) : null, k = r ? r.url : E.ownOptOut(s) ? 'own' : '';
@@ -3393,7 +3396,7 @@ window.UNLIST_BROKERS_EXT = {"version":"2026-12-05","brokers":[["01Advertising I
       const sub = g.own ? 'every site below needs its own request – Unlist fills each form' : !g.recipe ? `${n} ${sites(n)} – Unlist shows the steps for each` : n === 1 && g.sites[0].own ? 'its own removal form' : `one request covers ${n === 1 ? 'this site' : (n === 2 ? 'both' : 'all ' + n) + ' sites below'}`;
       const acts = !g.recipe ? '' : !rep ? '<span class="pill st-req">Removal requested</span>' : `<button type="button" class="btn sm" data-act="l-test" ${d}>Test first – nothing is sent</button><button type="button" class="btn sm primary" data-act="l-remove" ${d}>⚡ Remove${n > 1 ? ' from ' + (n === 2 ? 'both' : 'all ' + n) : ''}${tm ? ' (test only)' : ''}</button>`;
       return `<div class="grp" data-grp="${h(g.recipe ? g.recipe.url : 'manual')}"><div class="grphead"><span class="grpname"><b>${head}</b><small>${sub}</small></span><span class="grpacts">${acts}</span></div>
-        <ul class="grpsites">${g.sites.map(x => `<li><span class="dot ${x.open.length ? 't-found' : 't-pending'}"></span><span class="sn">${h(x.s.name)}</span>${x.n > 1 ? `<small>${x.n} listings</small>` : ''}<button type="button" class="link" data-act="grp-site" data-pid="${p.id}" data-sid="${x.s.id}">${g.recipe ? 'View' : 'Show steps'}</button>${g.own && x.open.length ? `<button type="button" class="btn sm primary" data-act="own-optout" data-pid="${p.id}" data-sid="${x.s.id}">Opt out</button>` : ''}</li>`).join('')}</ul></div>`; }).join('')}</li>`;
+        <ul class="grpsites">${g.sites.map(x => `<li><span class="dot ${x.open.length ? 't-found' : 't-pending'}"></span><span class="sn">${h(x.s.name)}</span>${x.n > 1 ? `<small>${x.n} listings</small>` : ''}<button type="button" class="link" data-act="grp-site" data-pid="${p.id}" data-sid="${x.s.id}">${g.recipe ? 'View' : 'Show steps'}</button>${g.own && x.open.length ? `<button type="button" class="btn sm primary" data-act="own-optout" data-pid="${p.id}" data-sid="${x.s.id}">Opt out</button>` : ''}</li>`).join('')}</ul>${mirrorsOf(g).length ? `<p class="grpmirrors"><small>Mirror sites: ${mirrorsOf(g).map(h).join(', ')}</small></p>` : ''}</div>`; }).join('')}</li>`;
   }
   function personBlock(p, multi) {
     const TP = tally([p]), c = TP.tiles, nm = `<b class="pn">${h(A.short(p))}</b>`, now = Date.now(), pid = `data-pid="${p.id}"`, out = [];

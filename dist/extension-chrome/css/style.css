@@ -262,3 +262,4 @@ input.needed{outline:2px solid var(--possible);outline-offset:2px}
 .ownrow .c-act{display:flex;justify-content:flex-end;gap:6px}
 .ownrow{grid-template-columns:minmax(130px,1.4fr) minmax(70px,.7fr) minmax(110px,.8fr) minmax(140px,2fr) 210px}
 @media (max-width:720px){.ownrow{grid-template-columns:1fr auto}}
+.grpmirrors{margin:4px 14px 10px;color:var(--muted,#6b7080)}
