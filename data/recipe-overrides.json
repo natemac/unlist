@@ -12,7 +12,7 @@
     }
    ],
    "own": {
-    "note": "Each of these sites has its own copy of the free 'Privacy Requests' page and its policy says a request only applies to that one site, so every site gets its own request. Searching 8 of them costs money. Operators are from each site's own privacy policy (Dec 2026).",
+    "note": "Each of these sites has its own copy of the 'Privacy Requests' page and its policy says a request only applies to that one site, so every site gets its own request. Searching any of them asks for a payment card, so Unlist does not search them. Operators are from each site's own privacy policy (Dec 2026).",
     "path": "/api/helper/optOutLight/search?type=removal",
     "paidSearch": [
      "backgroundcheckers.net",
@@ -22,7 +22,14 @@
      "peoplesearch123.com",
      "peoplesearchusa.org",
      "personsearchers.com",
-     "sealedrecords.net"
+     "sealedrecords.net",
+     "privatereports.com",
+     "mugshotlook.com",
+     "publicsearcher.com",
+     "weinform.org",
+     "truthrecord.org",
+     "secretinfo.org",
+     "peoplesearcher.com"
     ],
     "operators": {
      "sealedrecords.net": "Truth Now LLC",
@@ -62,6 +69,20 @@
      "textFallback": "Next",
      "pickFirst": true
     }
+   }
+  },
+  "kidslivesafe.com": {
+   "manual": {
+    "note": "These sites have a public name search behind their own robot check. The person runs it; Unlist reads the results list as text. Checked on kidslivesafe.com (Dec 2026); the sister sites use the same pages.",
+    "say": "choose People, type {name}, press Start Your Search, tick the robot box and View Results. Unlist reads the results by itself.",
+    "ready": "Search Results",
+    "cardEnd": "Get Report",
+    "advance": [
+     "Continue"
+    ],
+    "advanceWhen": "Results for",
+    "none": "\\b(0|No) Results",
+    "only": "/help-center/privacy-requests"
    }
   }
  },

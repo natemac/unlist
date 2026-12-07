@@ -166,9 +166,11 @@ input[type=radio], input[type=checkbox] { min-height: 0; }
 .side nav button.on { background: var(--side-active); color: #fff; font-weight: 700; }
 .side nav button:focus-visible, .brand:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 .mainwrap { margin-left: 112px; min-width: 0; }
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px clamp(8px, 2vw, 24px) 0; padding: 10px 16px; max-width: 1100px; }
+:root { --pad: clamp(8px, 2vw, 24px); --page: 1200px; }
+.mainwrap > .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 12px auto 0; padding: 10px 16px; width: calc(100% - 2 * var(--pad)); max-width: calc(var(--page) - 2 * var(--pad)); box-sizing: border-box; }
+.topbar > div:first-child { min-width: 0; flex: 1 1 auto; }
 .topbar b { font-size: 17px; display: block; } .topbar small { font-size: 12px; } .tb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-main { max-width: 1100px; margin: 0 auto; padding: 12px clamp(8px, 2vw, 24px) 48px; }
+main { max-width: var(--page); margin: 0 auto; padding: 12px var(--pad) 48px; box-sizing: border-box; }
 footer { text-align: center; color: var(--mut); font-size: 12px; padding: 0 1rem 2rem; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow); padding: 16px; margin: 0 0 12px; }
 .card.nopad { padding: 0; overflow: hidden; } h2 { font-size: 15px; font-weight: 600; } h1 { font-size: clamp(1.3rem, 3vw, 1.6rem); }
@@ -219,7 +221,7 @@ input, select, textarea { background: var(--card-2); border-radius: 6px; }
 .pill, .tag { border-radius: 4px; }
 @media (max-width: 720px) {
   .side { top: auto; right: 0; width: auto; height: 62px; flex-direction: row; padding: 4px; gap: 0; overflow-x: auto; overflow-y: hidden; } .side .brand { display: none; } .side nav { flex-direction: row; } .side nav button { flex: 0 0 auto; min-width: 66px; min-height: 52px; padding: 6px 4px; }
-  .mainwrap { margin-left: 0; padding-bottom: 70px; } .topbar { margin: 8px; } .tiles { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } .filters { flex-wrap: wrap; overflow: visible; } .tile { min-height: 92px; }
+  .mainwrap { margin-left: 0; padding-bottom: 70px; } .mainwrap > .topbar { margin-top: 8px; padding: 8px 12px; } .tiles { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } .filters { flex-wrap: wrap; overflow: visible; } .tile { min-height: 92px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 
@@ -271,6 +273,9 @@ input.needed{outline:2px solid var(--possible);outline-offset:2px}
 .ownrow{grid-template-columns:minmax(130px,1.4fr) minmax(70px,.7fr) minmax(110px,.8fr) minmax(140px,2fr) 210px}
 @media (max-width:720px){.ownrow{grid-template-columns:1fr auto}}
 .grpmirrors{margin:4px 14px 10px;color:var(--muted,#6b7080)}
+
+@media (max-width: 480px) { .topbar #theme span { display: none; } .topbar small { display: none; } .tb-actions { flex-wrap: nowrap; } h1 { font-size: 1.45rem; } }
+.blitz .pill { white-space: normal; max-width: 100%; }
 </style>
 </head>
 <body>
@@ -1981,6 +1986,7 @@ window.UNLIST_BROKERS_EXT = {"version":"2026-12-05","brokers":[["01Advertising I
    *  CAPTCHA / token expectation is recorded as 'interactive' at that point (see needCaptcha and the token check in runActions). */
   function scanNeeds(recipe) {
     const need = { captcha: false, email: false, emailField: false }, st = stepOf(recipe, 'scan'); let seenExtract = false;
+    if (manualSearch(recipe)) return { captcha: true, email: false, emailField: false };
     const walk = (list, top) => { for (const a of list || []) {
       if (top && (a.actionType === 'solveCaptcha' || a.actionType === 'getCaptchaInfo') && !seenExtract) need.captcha = true; // a CAPTCHA after the extract only gates the removal: the results are already readable
       if (top && a.actionType === 'extract') seenExtract = true;
@@ -2017,13 +2023,22 @@ window.UNLIST_BROKERS_EXT = {"version":"2026-12-05","brokers":[["01Advertising I
     const nameHit = names.some(n => n && low.includes(n)); if (!nameHit) return null;
     const places = (person.addresses || []).filter(a => a.city || a.state), cityHit = places.some(a => a.city && low.includes(lettersOf(a.city))), stateHit = places.some(a => a.state && new RegExp('(,|\\s)\\s*' + a.state.trim() + '(\\b|\\d)', 'i').test(text.slice(0, 8000)));
     if (!cityHit && !stateHit) return null;
-    const url = ctx.lastUrl || '', reasons = ['Name appears on the page', cityHit ? 'City appears on the page' : 'State appears on the page'];
+    const url = ctx.lastUrl || '';
+    // A page about one person ("Name, 75 City, ST"): read it as a real listing so it is scored like any other.
+    const one = []; for (const m of text.matchAll(/([A-Za-z][A-Za-z.'-]+(?: [A-Za-z][A-Za-z.'-]+){1,3}), (\d{2,3}) ([A-Za-z][A-Za-z.' -]{1,40}?), ([A-Z]{2})\b/g)) {
+      const w = m[1].split(' '); if (!names.some(v => v && lettersOf(w.join('')).includes(v))) continue;
+      while (w.length > 2 && names.some(v => v && lettersOf(w.slice(1).join('')).includes(v))) w.shift(); // drop words in front of the name ("Address Search Maya Rivera")
+      m[1] = w.join(' '); one.push(m); if (one.length > 1) break;
+    }
+    if (one.length === 1 && url) return { state: 'ok', detail: 'Read from a changed page layout', urls: [url], diag: e.diag, layoutChanged: true,
+      profiles: [{ name: one[0][1], age: one[0][2], addresses: [{ city: one[0][3].trim(), state: one[0][4] }], profileUrl: url, identifier: url, query: ctx.data.userProfile }] };
+    const reasons = ['Name appears on the page', cityHit ? 'City appears on the page' : 'State appears on the page'];
     return { state: 'unsure', detail: 'The page layout changed, but it appears to show a listing for this name – confirm by hand', urls: [url], diag: e.diag,
       profiles: [{ generic: true, pageFallback: true, name: 'This site’s results page (layout changed)', profileUrl: url, identifier: url + '|page', textScore: 60, textReasons: reasons, idKind: 'page', query: ctx.data.userProfile, searchUrl: url }] };
   }
   /** Scan one broker for one person. -> {state:'ok'|'human'|'blocked'|'error'|'skipped'|'cancelled'|'gone', profiles, detail, urls} */
   /** Some sites have no public search: the only place to look yourself up is their removal / privacy-request page. */
-  function lookupViaRemovalPage(source) { const r = recipeFor(source), st = r && stepOf(r, 'scan'), nav = st && st.actions.find(a => a.actionType === 'navigate'); return !!(nav && OPTOUT_URL.test(nav.url || '')); }
+  function lookupViaRemovalPage(source) { const r = recipeFor(source); if (r && manualSearch(r)) return false; const st = r && stepOf(r, 'scan'), nav = st && st.actions.find(a => a.actionType === 'navigate'); return !!(nav && OPTOUT_URL.test(nav.url || '')); }
   /** The scan steps; on a removal-page lookup the family's own pre-steps apply too (e.g. choose "Remove My Information"), without failing when the page does not ask. */
   function scanActions(recipe) {
     const actions = stepOf(recipe, 'scan').actions, fam = (OVR.families || {})[recipe.parent || recipe.url] || (OVR.families || {})[recipe.url], i = actions.findIndex(a => a.actionType === 'navigate');
@@ -2076,12 +2091,32 @@ window.UNLIST_BROKERS_EXT = {"version":"2026-12-05","brokers":[["01Advertising I
     if (!res.diag) res.diag = { unavailable: 'the page could not be read again after the search' };
     return res;
   }
+  /** Sites whose own name search sits behind a robot check (overrides: families[x].manual): the person runs the search, Unlist reads the results list. */
+  function manualSearch(recipe) { const f = (OVR.families || {})[recipe.url] || (OVR.families || {})[recipe.parent]; const nav = ((stepOf(recipe, 'scan') || {}).actions || []).find(x => x.actionType === 'navigate'); return f && f.manual && nav && (!f.manual.only || String(nav.url).includes(f.manual.only)) ? Object.assign({ url: 'https://www.' + recipe.url + '/' }, f.manual) : null; }
+  async function scanManual(person, recipe, tabId, opts, man) {
+    if (!V.hasName(person)) return { state: 'skipped', detail: 'Needs a name to search', profiles: [] };
+    if (!opts.interactive) return { state: 'interactive', detail: 'Needs a CAPTCHA to search', profiles: [] };
+    const q = queriesFor(person, false, false)[0] || {}, full = [q.firstName, q.lastName].filter(Boolean).join(' ');
+    const ctx = { tabId, interactive: true, accept: acceptFor(recipe, opts.source, man.url), started: Date.now(), url: man.url }; TAB_ACCEPT.set(tabId, ctx.accept);
+    try {
+      STATS.loads++; await chrome.tabs.update(tabId, { url: man.url }); await sleep(400); await waitLoad(tabId); await checkGone(ctx);
+      opts.say('action', String(man.say || 'search for {name} here. Unlist reads the results.').replace('{name}', full), { kind: 'human', buttons: ['stop'] });
+      for (const end = Date.now() + (man.waitMs || 360000); Date.now() < end; await sleep(1500)) {
+        stopped(tabId);
+        let r = null; try { r = await call(tabId, 'textCards', [man], 1); } catch (x) { continue; } // between pages
+        if (!r || !r.ready) continue;
+        const profiles = r.cards.map(c => Object.assign(c, { identifier: [c.name, c.age, (c.addresses[0] || {}).city || ''].join('|'), searchUrl: man.url, query: q }));
+        return { state: 'ok', profiles, urls: [man.url] };
+      }
+      return { state: 'unsure', detail: 'Unlist stopped waiting for the results – scan this site again when you have a minute', profiles: [], urls: [man.url] };
+    } catch (e) { if (e instanceof Halt) return { state: e.kind, detail: e.message, profiles: [], urls: [man.url], diag: e.diag }; return { state: 'error', detail: 'Unlist could not read this page – open it and check by hand', tech: String(e && e.message || e), profiles: [] }; }
+  }
   async function scanRecipe(person, recipe, tabId, opts) {
     const label = labelOf(person), base = { site: recipe.name, label, pid: person.id, sid: opts.source && opts.source.id };
     STOP.delete(tabId);
     opts = Object.assign({}, opts, { say: sayFor(tabId, base), labelName: label });
-    opts.say('wait', opts.source && lookupViaRemovalPage(opts.source) ? `${recipe.name} has no public search, so Unlist looks ${label} up on its removal page. This only searches – nothing is removed. Please don't close this tab.` : `${opts.retrying ? 'Trying again: ' : ''}Opening ${recipe.name} for ${label}. Please don't close this tab.`, { buttons: ['stop'], phase: 'loading' });
-    const res = await scanRecipeInner(person, recipe, tabId, opts); await ensureDiag(tabId, res);
+    if (!manualSearch(recipe)) opts.say('wait', opts.source && lookupViaRemovalPage(opts.source) ? `${recipe.name} has no public search, so Unlist looks ${label} up on its removal page. This only searches – nothing is removed. Please don't close this tab.` : `${opts.retrying ? 'Trying again: ' : ''}Opening ${recipe.name} for ${label}. Please don't close this tab.`, { buttons: ['stop'], phase: 'loading' });
+    const man = manualSearch(recipe), res = man ? await scanManual(person, recipe, tabId, opts, man) : await scanRecipeInner(person, recipe, tabId, opts); await ensureDiag(tabId, res);
     await endBar(tabId, base, res, STOP.delete(tabId));
     return res;
   }
@@ -3153,7 +3188,7 @@ window.UNLIST_BROKERS_EXT = {"version":"2026-12-05","brokers":[["01Advertising I
     const runsBlock = runLines.length ? ['', `Removal runs (${rk.dry + rk.real}: ${rk.dry} test, ${rk.real} real; no personal values – fields show only whether the value came from the profile, the listing, or was MADE-UP by the recipe):`, ...runLines] : [];
     const fbLines = [];
     people.forEach((p, i) => D.sources.forEach(s => { const f = A.getSt(p.id, s.id).feedback; if (f) fbLines.push(`  P${i + 1} | ${s.domain || ''} | ${s.id} | ${new Date(f.at).toISOString()} | state=${f.state} | choice=${f.choice} | note="${scrub(String(f.note || '')).replace(/"/g, "'")}" | page=${scrub(f.url || '')} | text="${scrub(String(f.snippet || '')).replace(/"/g, "'")}"`); }));
-    const out = ['Unlist scan report', `Extension version: ${ver || 'n/a'}`, `Service worker version: ${sw || 'n/a'}${ver && sw && ver !== sw ? ' – DIFFERENT: reload the extension on chrome://extensions' : ''}`, `Site list version: ${D.version || 'n/a'}`, `Recipes: commit ${src.commit || src.sha || 'n/a'}, imported ${src.imported || src.date || 'n/a'}`,
+    const out = ['Unlist scan report', `Extension version: ${ver || 'n/a'}`, `Service worker version: ${sw || 'n/a'}${ver && sw && ver !== sw ? ' – DIFFERENT: reload the extension on chrome://extensions' : ''}`, `Site list version: ${D.version || 'n/a'}`, `Recipes: commit ${src.commit || src.sha || 'n/a'}, imported ${src.imported || src.date || 'n/a'}${src.note ? ' (' + src.note + ')' : ''}`,
       `Browser: ${navigator.userAgent}`, `Date: ${new Date().toISOString()}`, `People: ${people.length}`, `Last full scan: ${set.lastScan ? new Date(set.lastScan).toISOString() : 'never'}`,
       `Scan started: ${set.lastScanStart ? new Date(set.lastScanStart).toISOString() : 'n/a'} | ended: ${set.lastScanEnd ? new Date(set.lastScanEnd).toISOString() : 'n/a'} | duration: ${set.lastScanStart && set.lastScanEnd ? Math.floor((set.lastScanEnd - set.lastScanStart) / 60000) + ' min ' + Math.round(((set.lastScanEnd - set.lastScanStart) % 60000) / 1000) + ' s' : 'n/a'} | page loads: ${set.lastScanLoads == null ? 'n/a' : set.lastScanLoads}`,
       ...famLines,

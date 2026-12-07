@@ -167,7 +167,7 @@ try {
     check('the invisible-badge fakes never showed "needs you" or an ACTION bar', sts.filter(x => /FortyThree|FortyFour/.test(x.site || '')).length > 0 && sts.filter(x => /FortyThree|FortyFour/.test(x.site || '')).every(x => x.mode !== 'action' && !/needs you/i.test(x.text || '')), sts.filter(x => /FortyThree|FortyFour/.test(x.site || '')).slice(0, 4));
     const x45 = await st('Nathan', 'r-fake45-test'), x46 = await st('Nathan', 'r-fake46-test'), x48 = await st('Nathan', 'r-fake48-test');
     check('a long page that redirects to /ratelimited is blocked with a cooldown', x45.scan && x45.scan.state === 'blocked' && x45.scan.cooldownUntil > Date.now(), x45.scan);
-    check('layout fallback: the page plainly shows the person, so the row is "unsure" with one possible listing', x46.scan && x46.scan.state === 'unsure' && /appears to show a listing for this name/.test(x46.scan.detail) && (x46.listings || []).length === 1 && x46.listings[0].idKind === 'page' && x46.s !== 'notfound', x46);
+    check('layout fallback: a one-person page ("Name, 44 City, ST") is read as a real listing', x46.scan && x46.scan.state === 'ok' && (x46.listings || []).length === 1 && x46.listings[0].idKind !== 'page' && !x46.listings[0].generic && ['found', 'review'].includes(x46.s), x46);
     check('a form that did not submit is named even when the URL changed', x48.scan && x48.scan.state === 'error' && /did not submit/.test(x48.scan.detail), x48.scan);
     const c = async n => (await st('Nathan', 'r-fake' + n + '-test')).scan || {};
     check('family scan (parent-only): the representative is read once, its sisters are "covered"', await hitsOf('fake49') >= 1 && await hitsOf('fake50') === 0 && await hitsOf('fake51') === 0 && await hitsOf('fake52') === 0, { h49: await hitsOf('fake49'), h50: await hitsOf('fake50') });
@@ -364,7 +364,7 @@ try {
     await app.click('nav [data-v=scan]');
     await app.evaluate(() => { window.__calls = []; });
     await app.click(`.sum [data-act=scan-queue][data-pid="${nathan.id}"]`).catch(async () => { await app.click('[data-act=scan-queue] >> nth=0'); });
-    await app.waitForSelector('[data-act=job-stop]', { timeout: 15000 }); await app.click('[data-act=job-stop]');
+    await app.waitForSelector('[data-act=job-stop]', { timeout: 15000 }); await app.evaluate(() => document.querySelector('[data-act=job-stop]').click()); // the card redraws on every status tick, so a pointer click can wait forever for a 'stable' button
     await app.waitForFunction(() => !window.UnlistScanUI.state.q, null, { timeout: 60000 });
     check('B7: "Stop after this one" ends the queue after the current site', (await app.evaluate(() => window.__calls)).length === 1, await app.evaluate(() => window.__calls));
     await app.evaluate(() => { window.UnlistEngine.scanInteractive = window.__orig; }); }

@@ -5,7 +5,7 @@
   "commit": "8d061f9",
   "license": "Apache-2.0",
   "imported": "2026-12-05",
-  "note": "Five brokers added on 2026-12-07 from commit 8b563da; the rest are from the commit above."
+  "note": "Five brokers added on 2026-12-07 from commit 8b563da; the rest are from the commit above. clustal.org now redirects to nictusa.com and is treated as its sister site."
  },
  "scripts": {
   "s1": "var a = parseInt(userProfile.age, 10); function fit(t) { var m = /^(\\d+)(s|\\+)$/.exec((t || '').trim()); if (!m || isNaN(a)) return null; var lo = +m[1], hi = m[2] === '+' ? 1e9 : lo + 9; return a >= lo - 1 && a <= hi + 1 ? String(a) : null; } root.querySelectorAll('span.text-center').forEach(function (e) { if (e.className !== 'text-center') return; var v = fit(e.textContent); if (v) e.textContent = v; });",
@@ -971,7 +971,7 @@
    "name": "Clustal",
    "url": "clustal.org",
    "version": "0.4.1",
-   "parent": null,
+   "parent": "nictusa.com",
    "optOutUrl": "https://www.clustal.org/privacy-control/",
    "mirrorSites": [],
    "steps": [

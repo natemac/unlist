@@ -170,6 +170,24 @@ Other limits:
   removed, only limited; the safety plan covers them.
 - Firefox and phones are not supported by the extension.
 
+### What changed in 0.4.19
+
+- The one-person page reader works whatever the capitalisation and drops menu words in front of the name.
+
+### What changed in 0.4.18
+
+- PrivateReports and its six sister sites (PeopleSearcher, PublicSearcher, MugshotLook, SecretInfo, TruthRecord, WeInform) are listed under "Paid search sites": their search asks for a payment card, so Unlist does not search them; each has its own opt-out button.
+- Kids Live Safe and its six sister sites are searched with their real name search (you pass the robot check, Unlist reads the results) instead of the opt-out page.
+
+### What changed in 0.4.17
+
+- A changed page layout that shows one person ("Name, age, City, ST") is read as a real listing and scored like any other, instead of "confirm by hand".
+- Clustal now redirects to Nictusa and is grouped with it.
+
+### What changed in 0.4.16
+
+- Layout: the header bar lines up with the page at every window size; phone widths tidied.
+
 ### What changed in 0.4.15
 
 - Five more sites from DuckDuckGo's definitions (commit 8b563da): MyLife, Nictusa, Public Information Services, Quick Public Records, and Glad I Know. Glad I Know is search-only; its removal is guided, because the imported removal steps prepare a CAPTCHA for automatic solving, which Unlist never does.

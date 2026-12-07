@@ -32,7 +32,7 @@ export async function runRemovalTests(env) {
     if (o.confirm !== false) { const go = app.locator('[data-act=send-go]'); if (await go.waitFor({ timeout: o.confirmWait || 2500 }).then(() => true).catch(() => false)) await go.click(); }
     return pp;
   };
-  const closeOthers = async () => { for (const pg of ctx.pages()) if (pg !== app) await pg.close().catch(() => {}); };
+  const closeOthers = async () => { for (const pg of ctx.pages()) if (pg !== app) await Promise.race([pg.close().catch(() => {}), sleep(8000)]); };
   const rowText = async sid => (await app.locator(`.listing:has([data-sid=${sid}][data-pid="${PID}"])`).first().innerText().catch(() => ''));
   await closeOthers();
   const nathan = await pid(); PID = nathan;

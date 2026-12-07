@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Unlist – family data removal",
-  "version": "0.4.15",
+  "version": "0.4.19",
   "description": "Free, open-source helper that scans people-search sites for your family's details and submits removal requests from your own browser.",
   "icons": {
     "48": "ext/icon48.png",

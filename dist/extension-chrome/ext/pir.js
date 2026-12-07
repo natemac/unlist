@@ -419,6 +419,32 @@
     } catch (e) { return false; }
   }
   /** Visible text for the layout-changed fallback and for the diagnostics. */
+  /** A results list read as plain text (no selectors): cards end at spec.cardEnd ("Get Report"). Presses a plain "Continue"-type button on the way (spec.advance), never a CAPTCHA. */
+  function textCards(spec) {
+    const body = (document.body && document.body.innerText) || '', at = body.indexOf(spec.ready || '\u0000');
+    if (at < 0 || !body.includes(spec.cardEnd)) {
+      if (spec.none && new RegExp(spec.none, 'i').test(body)) return { ready: true, cards: [] };
+      const want = (spec.advance || []).map(x => x.toLowerCase());
+      const btn = want.length && new RegExp(spec.advanceWhen || '.', 'i').test(body) && [...document.querySelectorAll('button, a, input[type=submit], input[type=button], [role=button]')].find(b => b.getBoundingClientRect().width > 1 && !b.closest('#unlist-bar-host') && want.includes((b.innerText || b.value || '').replace(/\s+/g, ' ').trim().toLowerCase()));
+      if (btn) { btn.click(); return { ready: false, advanced: true }; }
+      return { ready: false };
+    }
+    const cards = [];
+    for (const chunk of body.slice(at + spec.ready.length).split(spec.cardEnd)) {
+      const lines = chunk.split('\n').map(l => l.trim()).filter(Boolean); if (!lines.length || !/Age:|Location/i.test(chunk)) continue;
+      const c = { name: lines[0], age: '', addresses: [], relatives: [], alternativeNames: [] }; let sec = '';
+      for (const l of lines.slice(1)) {
+        let m;
+        if ((m = /^aka:\s*(.+)/i.exec(l))) c.alternativeNames.push(...m[1].split(',').map(x => x.trim()).filter(Boolean));
+        else if ((m = /^Age:\s*(\d{1,3})/i.exec(l))) c.age = m[1];
+        else if (/^Location/i.test(l)) sec = 'loc'; else if (/Relatives/i.test(l)) sec = 'rel';
+        else if (sec === 'loc' && (m = /^(.+?),\s*([A-Za-z]{2})$/.exec(l))) c.addresses.push({ city: m[1], state: m[2].toUpperCase() });
+        else if (sec === 'rel' && l.length < 60) c.relatives.push(l);
+      }
+      cards.push(c);
+    }
+    return { ready: true, cards };
+  }
   function visibleText(n) { return ((document.body && document.body.innerText) || '').replace(/\s+/g, ' ').trim().slice(0, n || 6000); }
   function hasSel(sel) { try { return !!q(document, sel); } catch (e) { return false; } }
   /** Is the page still working on something ("Searching for…", a progress bar)? */
@@ -821,5 +847,5 @@
     return res;
   }
 
-  window.__unlist = { clickInfo: (a, d) => clickInfo(a, (d || {}).userProfile || null, (d || {}).target || null), dryArm, formSnapshot: () => formSnapshot(lastResolved && lastResolved.el), optionCheck, formDiag, rowRemove, humanProbe, run, pageState, loadingState, paywallState, visibleText, has: hasSel, defunctState, searchResults, captchaState, ask, assist, autofill, genericScan, bar, banner: t => { banner(t == null ? null : `<span class="col"><b>Unlist:</b> ${esc(t)}</span>`); return true; } };
+  window.__unlist = { clickInfo: (a, d) => clickInfo(a, (d || {}).userProfile || null, (d || {}).target || null), dryArm, formSnapshot: () => formSnapshot(lastResolved && lastResolved.el), optionCheck, formDiag, rowRemove, humanProbe, run, pageState, loadingState, paywallState, visibleText, textCards, has: hasSel, defunctState, searchResults, captchaState, ask, assist, autofill, genericScan, bar, banner: t => { banner(t == null ? null : `<span class="col"><b>Unlist:</b> ${esc(t)}</span>`); return true; } };
 })();

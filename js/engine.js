@@ -495,6 +495,7 @@
    *  CAPTCHA / token expectation is recorded as 'interactive' at that point (see needCaptcha and the token check in runActions). */
   function scanNeeds(recipe) {
     const need = { captcha: false, email: false, emailField: false }, st = stepOf(recipe, 'scan'); let seenExtract = false;
+    if (manualSearch(recipe)) return { captcha: true, email: false, emailField: false };
     const walk = (list, top) => { for (const a of list || []) {
       if (top && (a.actionType === 'solveCaptcha' || a.actionType === 'getCaptchaInfo') && !seenExtract) need.captcha = true; // a CAPTCHA after the extract only gates the removal: the results are already readable
       if (top && a.actionType === 'extract') seenExtract = true;
@@ -531,13 +532,22 @@
     const nameHit = names.some(n => n && low.includes(n)); if (!nameHit) return null;
     const places = (person.addresses || []).filter(a => a.city || a.state), cityHit = places.some(a => a.city && low.includes(lettersOf(a.city))), stateHit = places.some(a => a.state && new RegExp('(,|\\s)\\s*' + a.state.trim() + '(\\b|\\d)', 'i').test(text.slice(0, 8000)));
     if (!cityHit && !stateHit) return null;
-    const url = ctx.lastUrl || '', reasons = ['Name appears on the page', cityHit ? 'City appears on the page' : 'State appears on the page'];
+    const url = ctx.lastUrl || '';
+    // A page about one person ("Name, 75 City, ST"): read it as a real listing so it is scored like any other.
+    const one = []; for (const m of text.matchAll(/([A-Za-z][A-Za-z.'-]+(?: [A-Za-z][A-Za-z.'-]+){1,3}), (\d{2,3}) ([A-Za-z][A-Za-z.' -]{1,40}?), ([A-Z]{2})\b/g)) {
+      const w = m[1].split(' '); if (!names.some(v => v && lettersOf(w.join('')).includes(v))) continue;
+      while (w.length > 2 && names.some(v => v && lettersOf(w.slice(1).join('')).includes(v))) w.shift(); // drop words in front of the name ("Address Search Maya Rivera")
+      m[1] = w.join(' '); one.push(m); if (one.length > 1) break;
+    }
+    if (one.length === 1 && url) return { state: 'ok', detail: 'Read from a changed page layout', urls: [url], diag: e.diag, layoutChanged: true,
+      profiles: [{ name: one[0][1], age: one[0][2], addresses: [{ city: one[0][3].trim(), state: one[0][4] }], profileUrl: url, identifier: url, query: ctx.data.userProfile }] };
+    const reasons = ['Name appears on the page', cityHit ? 'City appears on the page' : 'State appears on the page'];
     return { state: 'unsure', detail: 'The page layout changed, but it appears to show a listing for this name – confirm by hand', urls: [url], diag: e.diag,
       profiles: [{ generic: true, pageFallback: true, name: 'This site’s results page (layout changed)', profileUrl: url, identifier: url + '|page', textScore: 60, textReasons: reasons, idKind: 'page', query: ctx.data.userProfile, searchUrl: url }] };
   }
   /** Scan one broker for one person. -> {state:'ok'|'human'|'blocked'|'error'|'skipped'|'cancelled'|'gone', profiles, detail, urls} */
   /** Some sites have no public search: the only place to look yourself up is their removal / privacy-request page. */
-  function lookupViaRemovalPage(source) { const r = recipeFor(source), st = r && stepOf(r, 'scan'), nav = st && st.actions.find(a => a.actionType === 'navigate'); return !!(nav && OPTOUT_URL.test(nav.url || '')); }
+  function lookupViaRemovalPage(source) { const r = recipeFor(source); if (r && manualSearch(r)) return false; const st = r && stepOf(r, 'scan'), nav = st && st.actions.find(a => a.actionType === 'navigate'); return !!(nav && OPTOUT_URL.test(nav.url || '')); }
   /** The scan steps; on a removal-page lookup the family's own pre-steps apply too (e.g. choose "Remove My Information"), without failing when the page does not ask. */
   function scanActions(recipe) {
     const actions = stepOf(recipe, 'scan').actions, fam = (OVR.families || {})[recipe.parent || recipe.url] || (OVR.families || {})[recipe.url], i = actions.findIndex(a => a.actionType === 'navigate');
@@ -590,12 +600,32 @@
     if (!res.diag) res.diag = { unavailable: 'the page could not be read again after the search' };
     return res;
   }
+  /** Sites whose own name search sits behind a robot check (overrides: families[x].manual): the person runs the search, Unlist reads the results list. */
+  function manualSearch(recipe) { const f = (OVR.families || {})[recipe.url] || (OVR.families || {})[recipe.parent]; const nav = ((stepOf(recipe, 'scan') || {}).actions || []).find(x => x.actionType === 'navigate'); return f && f.manual && nav && (!f.manual.only || String(nav.url).includes(f.manual.only)) ? Object.assign({ url: 'https://www.' + recipe.url + '/' }, f.manual) : null; }
+  async function scanManual(person, recipe, tabId, opts, man) {
+    if (!V.hasName(person)) return { state: 'skipped', detail: 'Needs a name to search', profiles: [] };
+    if (!opts.interactive) return { state: 'interactive', detail: 'Needs a CAPTCHA to search', profiles: [] };
+    const q = queriesFor(person, false, false)[0] || {}, full = [q.firstName, q.lastName].filter(Boolean).join(' ');
+    const ctx = { tabId, interactive: true, accept: acceptFor(recipe, opts.source, man.url), started: Date.now(), url: man.url }; TAB_ACCEPT.set(tabId, ctx.accept);
+    try {
+      STATS.loads++; await chrome.tabs.update(tabId, { url: man.url }); await sleep(400); await waitLoad(tabId); await checkGone(ctx);
+      opts.say('action', String(man.say || 'search for {name} here. Unlist reads the results.').replace('{name}', full), { kind: 'human', buttons: ['stop'] });
+      for (const end = Date.now() + (man.waitMs || 360000); Date.now() < end; await sleep(1500)) {
+        stopped(tabId);
+        let r = null; try { r = await call(tabId, 'textCards', [man], 1); } catch (x) { continue; } // between pages
+        if (!r || !r.ready) continue;
+        const profiles = r.cards.map(c => Object.assign(c, { identifier: [c.name, c.age, (c.addresses[0] || {}).city || ''].join('|'), searchUrl: man.url, query: q }));
+        return { state: 'ok', profiles, urls: [man.url] };
+      }
+      return { state: 'unsure', detail: 'Unlist stopped waiting for the results – scan this site again when you have a minute', profiles: [], urls: [man.url] };
+    } catch (e) { if (e instanceof Halt) return { state: e.kind, detail: e.message, profiles: [], urls: [man.url], diag: e.diag }; return { state: 'error', detail: 'Unlist could not read this page – open it and check by hand', tech: String(e && e.message || e), profiles: [] }; }
+  }
   async function scanRecipe(person, recipe, tabId, opts) {
     const label = labelOf(person), base = { site: recipe.name, label, pid: person.id, sid: opts.source && opts.source.id };
     STOP.delete(tabId);
     opts = Object.assign({}, opts, { say: sayFor(tabId, base), labelName: label });
-    opts.say('wait', opts.source && lookupViaRemovalPage(opts.source) ? `${recipe.name} has no public search, so Unlist looks ${label} up on its removal page. This only searches – nothing is removed. Please don't close this tab.` : `${opts.retrying ? 'Trying again: ' : ''}Opening ${recipe.name} for ${label}. Please don't close this tab.`, { buttons: ['stop'], phase: 'loading' });
-    const res = await scanRecipeInner(person, recipe, tabId, opts); await ensureDiag(tabId, res);
+    if (!manualSearch(recipe)) opts.say('wait', opts.source && lookupViaRemovalPage(opts.source) ? `${recipe.name} has no public search, so Unlist looks ${label} up on its removal page. This only searches – nothing is removed. Please don't close this tab.` : `${opts.retrying ? 'Trying again: ' : ''}Opening ${recipe.name} for ${label}. Please don't close this tab.`, { buttons: ['stop'], phase: 'loading' });
+    const man = manualSearch(recipe), res = man ? await scanManual(person, recipe, tabId, opts, man) : await scanRecipeInner(person, recipe, tabId, opts); await ensureDiag(tabId, res);
     await endBar(tabId, base, res, STOP.delete(tabId));
     return res;
   }
